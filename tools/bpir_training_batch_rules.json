@@ -1,0 +1,251 @@
+{
+  "06fd327e5a706d651e6439d5722beedd417f7b368bebfffea165a21ca3160ba0": {
+    "example": "card_event_sudden_strike",
+    "operation": "destroy",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "any"
+    }
+  },
+  "a79e1d1d4fd762169ced6c1a96a665f0cc23e5b32a83b90b092be472eea6aa26": {
+    "example": "card_event_v1_flying_bomb",
+    "operation": "destroy",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "any"
+    }
+  },
+  "7edc17cabaf7756a21855eb0057ba8896e486f0574374b29ed85d9fed0fbd773": {
+    "example": "card_event_torpedo_attack",
+    "operation": "destroy",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy",
+      "area": "front"
+    }
+  },
+  "111d9e75aab52f6801c7d6b7f231bd6bb89435fa01079226bf4dcd5690b4c2e8": {
+    "example": "card_unit_detached_battalion_4",
+    "operation": "destroy",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy"
+    }
+  },
+  "f0fa2a6eff671d1ba7807513d92b956c09904a6a36e66cfc39db4b866e483112": {
+    "example": "card_unit_flammpanzer",
+    "operation": "destroy",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy"
+    }
+  },
+  "db7b914848f7b8ada24286b26813902600023f3dae0074a9ff273210d77827da": {
+    "example": "card_event_resolute_defense",
+    "operation": "buff",
+    "trigger": "deploy",
+    "targeting": {
+      "guard_only": true
+    }
+  },
+  "5e244e74643313e07ba35cf7d9a63ecc9f8564df56f0949d4751eb847ba711af": {
+    "example": "card_event_supply_shipment",
+    "operation": "buff",
+    "trigger": "deploy",
+    "targeting": {
+      "area": "front"
+    }
+  },
+  "8788d85c9fbb92de2349c7bc70d84fb72a6cf06b9687c46b69972532bd96f949": {
+    "example": "card_event_usace",
+    "operation": "buff",
+    "trigger": "deploy",
+    "targeting": {
+      "kinds": [
+        "tank",
+        "infantry"
+      ]
+    }
+  },
+  "4b0a1004b307affeb53cfebf98b58b67ea69466f7e14455a124942956d103792": {
+    "example": "card_event_red_october",
+    "operation": "buff",
+    "trigger": "deploy",
+    "targeting": {
+      "faction": "Soviet",
+      "kinds": [
+        "tank",
+        "infantry"
+      ]
+    }
+  },
+  "0a381abaa5c69e257556e3de1888bb7fb2aa84f46172cadad50dfa26e99197a7": {
+    "example": "card_unit_52_k",
+    "operation": "damage",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy",
+      "kinds": [
+        "fighter",
+        "bomber"
+      ]
+    }
+  },
+  "f2b222081e24aa02f993216389ed9cd644a128414e980df557fb9d51faa95900": {
+    "example": "card_unit_p40_kittyhawk",
+    "operation": "damage",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy",
+      "units_only": false,
+      "kinds": [
+        "infantry",
+        "tank",
+        "artillery",
+        "hq"
+      ]
+    }
+  },
+  "29231e5155e05a8fd144c5ca312d42af00af002f1ce26ba0a555997f8331df57": {
+    "example": "card_unit_ox_and_bucks",
+    "operation": "damage",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy"
+    }
+  },
+  "1fc25c8103d4fd4728e9c1f35decd58f8ead6986e948c907529d85d3ccafc154": {
+    "example": "card_unit_7th_regiment",
+    "operation": "draw",
+    "trigger": "move_to_frontline"
+  },
+  "0adfb24fe9a814531b9d855aa60cd4a2eeebb9bd0625db03870d74430a9740ac": {
+    "example": "card_unit_zaza_division",
+    "operation": "draw",
+    "trigger": "damaged",
+    "condition": {
+      "test": "less_or_equal",
+      "left": 1,
+      "right": {
+        "expr": "event_amount"
+      }
+    }
+  },
+  "f1cd8f0be9fac4e1932df842666c4846a602910acd2915d6f3890830c0831e9b": {
+    "example": "card_unit_1271st_rifles",
+    "operation": "spawn",
+    "trigger": "deploy"
+  },
+  "e0b18c1fca0feb6d9f727e98a261b993a4f265402069c10a784964f2ec9774ae": {
+    "example": "card_unit_t_60",
+    "operation": "spawn",
+    "trigger": "death"
+  },
+  "9224ce382ba4dabb6f5f0dcfeb0cbd5c3a80a407dbc777db5b8f9dcf79ee5fec": {
+    "example": "card_unit_866th_rifles",
+    "operation": "spawn",
+    "trigger": "death",
+    "count": 2
+  },
+  "c246e4c6f433153ac62e4070a8a1b11441b0f70a3dc4368d9d11077e0b075dc7": {
+    "example": "card_event_night_witches",
+    "operation": "spawn",
+    "trigger": "deploy",
+    "count": 3
+  },
+  "f67ba0c54cba47372ec116e7f9b5113255c1d89256639dec046a816cde82b308": {
+    "example": "card_event_delaying_tactics",
+    "operation": "retreat",
+    "trigger": "deploy",
+    "affected": {
+      "kind": "all",
+      "query": {
+        "side": "any",
+        "area": "front",
+        "units_only": true
+      }
+    }
+  },
+  "419720fc7498ab5ec84d8e243c5317558d11aab7e19985f57fae2700bb567618": {
+    "example": "card_event_zamosc_uprising",
+    "operation": "retreat",
+    "trigger": "deploy",
+    "targeting": {
+      "retreatable_only": true
+    }
+  },
+  "ddf8e43f8ea1ef4e2f579e6864027a5a7848014a828ee459ea1578076a471274": {
+    "example": "card_unit_jager_regiment_75",
+    "operation": "retreat",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy",
+      "area": "front",
+      "retreatable_only": true
+    }
+  },
+  "0482fa58ce025d0aabf7101bd8fe127dedd0d817e143291748b661a193817376": {
+    "example": "card_unit_m16_halftrack",
+    "operation": "retreat",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy",
+      "kinds": [
+        "infantry",
+        "fighter",
+        "bomber"
+      ],
+      "retreatable_only": true
+    }
+  },
+  "a25a88d4c1cf7eee3da4116e5a3946af9bf14ab2fac4f67020a11f5708b9cf74": {
+    "example": "card_unit_p38_lightning_raf",
+    "operation": "retreat",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy",
+      "retreatable_only": true
+    }
+  },
+  "a84ee00da410c9c2f984dce0d46b724fe24ff3b83f8a1672f8d0f8d762d6221e": {
+    "example": "card_unit_typhoon_mk_ib",
+    "operation": "draw",
+    "trigger": "other_retreat",
+    "registered_triggers": [
+      "OnOtherCardRetreat"
+    ],
+    "active_in": "board",
+    "condition": {
+      "test": "subject_matches",
+      "query": {
+        "side": "any",
+        "area": "board",
+        "ground_only": true
+      }
+    }
+  },
+  "5e32db52bbfb13379fee4c63f827e2b6c303fb08a1aa2a676d3be35ada6e716e": {
+    "example": "card_event_critical_hit",
+    "operation": "destroy",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "any",
+      "damaged_only": true
+    }
+  },
+  "26320487fd233e02b2e9fe6369580e93a3fb33863eff5a2053ac5eeb4c7da45b": {
+    "example": "card_unit_83rd_naval_brigade",
+    "operation": "destroy",
+    "trigger": "deploy",
+    "targeting": {
+      "side": "enemy",
+      "damaged_only": true
+    }
+  },
+  "37f13c1160179aec81b7f2f0a80a51e5c130d57d61deaecb8f0aa55680a7f332": {
+    "example": "card_unit_british_buffalo",
+    "operation": "buff_self",
+    "trigger": "survived_combat",
+    "active_in": "board"
+  }
+}

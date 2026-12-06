@@ -1,0 +1,25 @@
+[workspace]
+members = [".", "engine", "kards_core", "rng"]
+resolver = "2"
+
+[package]
+name = "kards-core"
+version = "0.1.0"
+edition = "2021"
+description = "Offline KARDS match rules, AI, and replay verification"
+license-file = "LICENSE"
+publish = false
+
+[lib]
+name = "kards_match_core"
+
+[features]
+client-data-tests = []
+
+[dependencies]
+base64 = "0.22"
+rand = "0.8"
+headless_core = { path = "engine" }
+kards_core = { path = "kards_core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }

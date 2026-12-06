@@ -1,0 +1,3538 @@
+{
+  "id": "training-worldatwar",
+  "version": 1,
+  "cards": [
+    {
+      "id": "card_event_observer_corps",
+      "title": "OBSERVER CORPS",
+      "kind": "order",
+      "faction": "Britain",
+      "native_code": "jA",
+      "tags": [
+        "rarity.Common"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 1,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "hand_target",
+              "query": {
+                "side": "friendly",
+                "area": "hand",
+                "min_total_cost": 5
+              },
+              "effects": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "matches",
+                    "target": {
+                      "kind": "saved"
+                    },
+                    "query": {
+                      "side": "friendly",
+                      "area": "hand",
+                      "min_total_cost": 5
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "sourced_kredit_cost",
+                      "target": {
+                        "kind": "saved"
+                      },
+                      "amount": -2
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_event_pound",
+      "title": "POUND",
+      "kind": "order",
+      "faction": "Britain",
+      "native_code": "va",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 1,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "memory",
+              "target": {
+                "kind": "source"
+              },
+              "key": "deployment_stat_total",
+              "value": 0
+            },
+            {
+              "op": "for_each",
+              "query": {
+                "side": "friendly",
+                "area": "board",
+                "units_only": true,
+                "air_only": true,
+                "unrevealed_covert": false
+              },
+              "effects": [
+                {
+                  "op": "memory",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "key": "deployment_stat_total",
+                  "value": {
+                    "expr": "add",
+                    "left": {
+                      "expr": "memory",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "key": "deployment_stat_total"
+                    },
+                    "right": {
+                      "expr": "attack",
+                      "target": {
+                        "kind": "bound"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": {
+                "kind": "chosen"
+              },
+              "amount": {
+                "expr": "memory",
+                "target": {
+                  "kind": "source"
+                },
+                "key": "deployment_stat_total"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true,
+        "ground_only": true
+      }
+    },
+    {
+      "id": "card_event_supply_shortage",
+      "title": "SUPPLY SHORTAGE",
+      "kind": "order",
+      "faction": "Britain",
+      "native_code": "kp",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "grant_ability",
+              "target": {
+                "kind": "all",
+                "query": {
+                  "side": "enemy",
+                  "area": "board",
+                  "units_only": true,
+                  "unrevealed_covert": false
+                }
+              },
+              "key": "supply_shortage",
+              "bindings": []
+            }
+          ]
+        },
+        {
+          "on": "start_turn",
+          "effects": [
+            {
+              "op": "damage",
+              "target": {
+                "kind": "all",
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "original_side_active": true,
+                  "unrevealed_covert": false,
+                  "has_granted_ability": "supply_shortage"
+                }
+              },
+              "amount": 1
+            }
+          ],
+          "active_in": "discard",
+          "turn_side": "any"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_1st_london_brigade",
+      "title": "1st LONDON BRIGADE",
+      "kind": "infantry",
+      "faction": "Britain",
+      "native_code": "jB",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 2,
+      "defense": 5,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": false,
+      "auras": [
+        {
+          "target": {
+            "kind": "all",
+            "query": {
+              "side": "friendly",
+              "area": "board",
+              "units_only": true,
+              "faction": "Britain",
+              "ground_only": true,
+              "exclude_source": true,
+              "unrevealed_covert": false
+            }
+          },
+          "attack": 2
+        }
+      ],
+      "combat": {
+        "guard": true
+      }
+    },
+    {
+      "id": "card_unit_2nd_para_c",
+      "title": "2nd PARA C",
+      "kind": "infantry",
+      "faction": "Britain",
+      "native_code": "jC",
+      "tags": [
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 1,
+      "defense": 2,
+      "operation_cost": 1,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "pair_stat",
+              "partner": {
+                "kind": "chosen"
+              },
+              "stat": "lethal",
+              "amount": 0
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "friendly",
+        "area": "board",
+        "units_only": true,
+        "exclude_source": true
+      },
+      "targeting_optional": true,
+      "combat": {
+        "fury": true
+      }
+    },
+    {
+      "id": "card_unit_oxford",
+      "title": "OXFORD",
+      "kind": "fighter",
+      "faction": "Britain",
+      "native_code": "ld",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 1,
+      "defense": 3,
+      "operation_cost": 1,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "other_enter_play",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "not",
+                "condition": {
+                  "test": "and",
+                  "conditions": [
+                    {
+                      "test": "less_or_equal",
+                      "left": {
+                        "expr": "event_method"
+                      },
+                      "right": 5
+                    },
+                    {
+                      "test": "less_or_equal",
+                      "left": 5,
+                      "right": {
+                        "expr": "event_method"
+                      }
+                    }
+                  ]
+                }
+              },
+              "then": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "subject_matches",
+                    "query": {
+                      "side": "friendly",
+                      "area": "board",
+                      "units_only": true,
+                      "guard_only": true,
+                      "unrevealed_covert": false
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "native_stat",
+                      "target": {
+                        "kind": "subject"
+                      },
+                      "stat": "attack",
+                      "amount": 1
+                    },
+                    {
+                      "op": "native_stat",
+                      "target": {
+                        "kind": "subject"
+                      },
+                      "stat": "defense",
+                      "amount": 3
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_spitfire_mk_iia",
+      "title": "SPITFIRE Mk IIa",
+      "kind": "fighter",
+      "faction": "Britain",
+      "native_code": "gP",
+      "tags": [
+        "subtype.spitfire",
+        "rarity.Unique",
+        "reserved"
+      ],
+      "attack": 4,
+      "defense": 4,
+      "operation_cost": 2,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "any",
+                "query": {
+                  "side": "enemy",
+                  "area": "board",
+                  "units_only": true,
+                  "air_only": true,
+                  "unrevealed_covert": false
+                }
+              },
+              "then": [
+                {
+                  "op": "native_stat",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "stat": "attack",
+                  "amount": 2
+                },
+                {
+                  "op": "native_stat",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "stat": "defense",
+                  "amount": 2
+                }
+              ],
+              "otherwise": [
+                {
+                  "op": "keyword",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "keyword": "fury",
+                  "enabled": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_unit_tiger_moth",
+      "title": "TIGER MOTH",
+      "kind": "bomber",
+      "faction": "Britain",
+      "native_code": "v9",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 1,
+      "defense": 3,
+      "operation_cost": 1,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "chosen"
+              },
+              "stat": "defense",
+              "amount": 1
+            },
+            {
+              "op": "if",
+              "condition": {
+                "test": "exists",
+                "target": {
+                  "kind": "chosen"
+                }
+              },
+              "then": [
+                {
+                  "op": "modify",
+                  "target": {
+                    "kind": "chosen"
+                  },
+                  "attack": {
+                    "expr": "subtract",
+                    "left": {
+                      "expr": "defense",
+                      "target": {
+                        "kind": "chosen"
+                      }
+                    },
+                    "right": {
+                      "expr": "printed_attack",
+                      "target": {
+                        "kind": "chosen"
+                      }
+                    }
+                  },
+                  "defense": 0
+                }
+              ],
+              "otherwise": []
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "friendly",
+        "area": "board",
+        "units_only": true
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_whirlwind",
+      "title": "WHIRLWIND",
+      "kind": "fighter",
+      "faction": "Britain",
+      "native_code": "v8",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 6,
+      "defense": 6,
+      "operation_cost": 2,
+      "cost": 6,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "other_before_attack",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "enemy",
+                  "area": "any"
+                }
+              },
+              "then": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "exists",
+                    "target": {
+                      "kind": "chosen"
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "if",
+                      "condition": {
+                        "test": "and",
+                        "conditions": [
+                          {
+                            "test": "less_or_equal",
+                            "left": {
+                              "expr": "card_id",
+                              "target": {
+                                "kind": "chosen"
+                              }
+                            },
+                            "right": {
+                              "expr": "card_id",
+                              "target": {
+                                "kind": "source"
+                              }
+                            }
+                          },
+                          {
+                            "test": "less_or_equal",
+                            "left": {
+                              "expr": "card_id",
+                              "target": {
+                                "kind": "source"
+                              }
+                            },
+                            "right": {
+                              "expr": "card_id",
+                              "target": {
+                                "kind": "chosen"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "op": "damage",
+                          "target": {
+                            "kind": "first",
+                            "query": {
+                              "side": "enemy",
+                              "area": "board",
+                              "kind": "hq"
+                            }
+                          },
+                          "amount": 3
+                        }
+                      ],
+                      "otherwise": []
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        },
+        {
+          "on": "before_other_played_from_hand",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "enemy",
+                  "area": "any"
+                }
+              },
+              "then": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "exists",
+                    "target": {
+                      "kind": "chosen"
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "if",
+                      "condition": {
+                        "test": "and",
+                        "conditions": [
+                          {
+                            "test": "less_or_equal",
+                            "left": {
+                              "expr": "card_id",
+                              "target": {
+                                "kind": "chosen"
+                              }
+                            },
+                            "right": {
+                              "expr": "card_id",
+                              "target": {
+                                "kind": "source"
+                              }
+                            }
+                          },
+                          {
+                            "test": "less_or_equal",
+                            "left": {
+                              "expr": "card_id",
+                              "target": {
+                                "kind": "source"
+                              }
+                            },
+                            "right": {
+                              "expr": "card_id",
+                              "target": {
+                                "kind": "chosen"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "op": "damage",
+                          "target": {
+                            "kind": "first",
+                            "query": {
+                              "side": "enemy",
+                              "area": "board",
+                              "kind": "hq"
+                            }
+                          },
+                          "amount": 3
+                        }
+                      ],
+                      "otherwise": []
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_event_firewall",
+      "title": "FIREWALL",
+      "kind": "order",
+      "faction": "USA",
+      "native_code": "lo",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 2,
+      "blitz": false,
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true
+      },
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "memory",
+              "target": {
+                "kind": "source"
+              },
+              "key": "world_at_war_firewall",
+              "value": {
+                "expr": "card_id",
+                "target": {
+                  "kind": "chosen"
+                }
+              }
+            },
+            {
+              "op": "hq_attack_rule",
+              "target": {
+                "kind": "chosen"
+              },
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "on": "other_suppressed",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "and",
+                "conditions": [
+                  {
+                    "test": "less_or_equal",
+                    "left": {
+                      "expr": "memory",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "key": "world_at_war_firewall"
+                    },
+                    "right": {
+                      "expr": "card_id",
+                      "target": {
+                        "kind": "subject"
+                      }
+                    }
+                  },
+                  {
+                    "test": "less_or_equal",
+                    "left": {
+                      "expr": "card_id",
+                      "target": {
+                        "kind": "subject"
+                      }
+                    },
+                    "right": {
+                      "expr": "memory",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "key": "world_at_war_firewall"
+                    }
+                  }
+                ]
+              },
+              "then": [
+                {
+                  "op": "hq_attack_rule",
+                  "target": {
+                    "kind": "subject"
+                  },
+                  "enabled": null
+                },
+                {
+                  "op": "memory",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "key": "world_at_war_firewall",
+                  "value": null
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "discard"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_112th_infantry_regiment",
+      "title": "112th INFANTRY REGIMENT",
+      "kind": "infantry",
+      "faction": "USA",
+      "native_code": "k3",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 1,
+      "defense": 2,
+      "operation_cost": 1,
+      "cost": 1,
+      "blitz": false,
+      "auras": [
+        {
+          "target": {
+            "kind": "source"
+          },
+          "attack": {
+            "expr": "multiply",
+            "left": 2,
+            "right": {
+              "expr": "count",
+              "query": {
+                "side": "any",
+                "area": "board",
+                "units_only": true,
+                "adjacent_to": {
+                  "kind": "source"
+                },
+                "unrevealed_covert": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "card_unit_442nd_infantry_regiment",
+      "title": "442nd INFANTRY REGIMENT",
+      "kind": "infantry",
+      "faction": "USA",
+      "native_code": "k4",
+      "tags": [
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 4,
+      "defense": 3,
+      "operation_cost": 1,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "death",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "and",
+                "conditions": [
+                  {
+                    "test": "less_or_equal",
+                    "left": {
+                      "expr": "active_side",
+                      "side": "enemy"
+                    },
+                    "right": 1
+                  },
+                  {
+                    "test": "less_or_equal",
+                    "left": 1,
+                    "right": {
+                      "expr": "active_side",
+                      "side": "enemy"
+                    }
+                  }
+                ]
+              },
+              "then": [
+                {
+                  "op": "fresh_copy",
+                  "side": "friendly",
+                  "zone": "hand",
+                  "from": {
+                    "kind": "source"
+                  }
+                },
+                {
+                  "op": "mark_hand_seen",
+                  "target": {
+                    "kind": "created"
+                  }
+                }
+              ],
+              "otherwise": []
+            }
+          ]
+        }
+      ],
+      "combat": {
+        "ambush": true
+      }
+    },
+    {
+      "id": "card_unit_5th_medical_battalion",
+      "title": "5th MEDICAL BATTALION",
+      "kind": "infantry",
+      "faction": "USA",
+      "native_code": "k6",
+      "tags": [
+        "rarity.Unique",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 5,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": false,
+      "auras": [
+        {
+          "target": {
+            "kind": "all",
+            "query": {
+              "side": "friendly",
+              "area": "board",
+              "units_only": true,
+              "exclude_source": true,
+              "unrevealed_covert": false
+            }
+          },
+          "attack": 1
+        }
+      ],
+      "effects": [
+        {
+          "on": "end_turn",
+          "effects": [
+            {
+              "op": "heal",
+              "target": {
+                "kind": "all",
+                "query": {
+                  "side": "friendly",
+                  "area": "board",
+                  "units_only": true,
+                  "exclude_source": true,
+                  "unrevealed_covert": false
+                }
+              },
+              "amount": 100000
+            }
+          ],
+          "active_in": "board",
+          "turn_side": "friendly"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_5th_rangers",
+      "title": "5th RANGERS",
+      "kind": "infantry",
+      "faction": "USA",
+      "native_code": "lg",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 4,
+      "defense": 4,
+      "operation_cost": 4,
+      "cost": 4,
+      "blitz": true,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "and",
+                "conditions": [
+                  {
+                    "test": "less_or_equal",
+                    "left": {
+                      "expr": "choose_one"
+                    },
+                    "right": 0
+                  },
+                  {
+                    "test": "less_or_equal",
+                    "left": 0,
+                    "right": {
+                      "expr": "choose_one"
+                    }
+                  }
+                ]
+              },
+              "then": [
+                {
+                  "op": "operation_base",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "value": 0
+                }
+              ],
+              "otherwise": [
+                {
+                  "op": "native_stat",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "stat": "attack",
+                  "amount": 4
+                },
+                {
+                  "op": "native_stat",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "stat": "defense",
+                  "amount": 4
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "choose_one_count": 2
+    },
+    {
+      "id": "card_unit_m4a2",
+      "title": "M4A2",
+      "kind": "tank",
+      "faction": "USA",
+      "native_code": "k5",
+      "tags": [
+        "subtype.sherman",
+        "rarity.Uncommon"
+      ],
+      "attack": 4,
+      "defense": 4,
+      "operation_cost": 2,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "create",
+              "card": "card_unit_m4a2",
+              "side": "friendly",
+              "zone": "support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_unit_p47d_25_waw",
+      "title": "P-47D-25-RE",
+      "kind": "fighter",
+      "faction": "USA",
+      "native_code": "k8",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 3,
+      "defense": 5,
+      "operation_cost": 2,
+      "cost": 6,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "random",
+                "query": {
+                  "side": "enemy",
+                  "area": "front",
+                  "units_only": true,
+                  "unrevealed_covert": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_unit_seagull",
+      "title": "SEAGULL",
+      "kind": "fighter",
+      "faction": "USA",
+      "native_code": "ll",
+      "tags": [
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 1,
+      "defense": 4,
+      "operation_cost": 1,
+      "cost": 2,
+      "blitz": false,
+      "combat": {
+        "hq_damage_cap_per_turn": 4
+      }
+    },
+    {
+      "id": "card_unit_seahawk",
+      "title": "SEAHAWK",
+      "kind": "fighter",
+      "faction": "USA",
+      "native_code": "v7",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 1,
+      "defense": 3,
+      "operation_cost": 1,
+      "cost": 3,
+      "blitz": false,
+      "combat": {
+        "enemy_damage_reduction": 1
+      }
+    },
+    {
+      "id": "card_unit_tigercat",
+      "title": "TIGERCAT",
+      "kind": "fighter",
+      "faction": "USA",
+      "native_code": "v6",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 5,
+      "defense": 5,
+      "operation_cost": 2,
+      "cost": 6,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "end_turn",
+          "effects": [
+            {
+              "op": "create",
+              "card": "card_unit_sbd3_dauntless",
+              "side": "friendly",
+              "zone": "support"
+            }
+          ],
+          "active_in": "board",
+          "turn_side": "friendly"
+        }
+      ]
+    },
+    {
+      "id": "card_event_bypass",
+      "title": "BYPASS",
+      "kind": "order",
+      "faction": "Germany",
+      "native_code": "jG",
+      "tags": [
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "memory",
+              "target": {
+                "kind": "source"
+              },
+              "key": "deployment_stat_total",
+              "value": 0
+            },
+            {
+              "op": "for_each",
+              "query": {
+                "side": "friendly",
+                "area": "front",
+                "units_only": true,
+                "faction": "Germany",
+                "kind": "tank",
+                "unrevealed_covert": false
+              },
+              "effects": [
+                {
+                  "op": "memory",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "key": "deployment_stat_total",
+                  "value": {
+                    "expr": "add",
+                    "left": {
+                      "expr": "memory",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "key": "deployment_stat_total"
+                    },
+                    "right": {
+                      "expr": "kredit_cost",
+                      "target": {
+                        "kind": "bound"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": {
+                "kind": "chosen"
+              },
+              "amount": {
+                "expr": "memory",
+                "target": {
+                  "kind": "source"
+                },
+                "key": "deployment_stat_total"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "kind": "hq"
+      }
+    },
+    {
+      "id": "card_event_case_yellow",
+      "title": "CASE YELLOW",
+      "kind": "order",
+      "faction": "Germany",
+      "native_code": "kx",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "damage",
+              "target": {
+                "kind": "chosen"
+              },
+              "amount": 1
+            },
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "all",
+                "query": {
+                  "side": "friendly",
+                  "area": "board",
+                  "units_only": true,
+                  "unrevealed_covert": false
+                }
+              },
+              "stat": "attack",
+              "amount": 1
+            },
+            {
+              "op": "discard_random",
+              "side": "enemy",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "unrevealed_covert": false
+      }
+    },
+    {
+      "id": "card_event_eagle_day",
+      "title": "EAGLE DAY",
+      "kind": "order",
+      "faction": "Germany",
+      "native_code": "jH",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "hand_target",
+              "query": {
+                "side": "friendly",
+                "area": "hand",
+                "units_only": true,
+                "faction": "Germany",
+                "air_only": true
+              },
+              "effects": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "matches",
+                    "target": {
+                      "kind": "saved"
+                    },
+                    "query": {
+                      "side": "friendly",
+                      "area": "hand",
+                      "units_only": true,
+                      "faction": "Germany",
+                      "air_only": true
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "deploy_from_hand_free",
+                      "target": {
+                        "kind": "saved"
+                      }
+                    },
+                    {
+                      "op": "if",
+                      "condition": {
+                        "test": "matches",
+                        "target": {
+                          "kind": "saved"
+                        },
+                        "query": {
+                          "side": "friendly",
+                          "area": "board",
+                          "units_only": true,
+                          "unrevealed_covert": false
+                        }
+                      },
+                      "then": [
+                        {
+                          "op": "grant_blitz",
+                          "target": {
+                            "kind": "saved"
+                          }
+                        },
+                        {
+                          "op": "memory",
+                          "target": {
+                            "kind": "source"
+                          },
+                          "key": "eagle_day_unit",
+                          "value": {
+                            "expr": "card_id",
+                            "target": {
+                              "kind": "saved"
+                            }
+                          }
+                        }
+                      ],
+                      "otherwise": []
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "on": "end_turn",
+          "effects": [
+            {
+              "op": "return_to_hand",
+              "target": {
+                "kind": "id",
+                "value": {
+                  "expr": "memory",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "key": "eagle_day_unit"
+                }
+              }
+            },
+            {
+              "op": "memory",
+              "target": {
+                "kind": "source"
+              },
+              "key": "eagle_day_unit",
+              "value": null
+            }
+          ],
+          "active_in": "discard",
+          "turn_side": "friendly"
+        }
+      ]
+    },
+    {
+      "id": "card_event_scatter_tactics",
+      "title": "SCATTER TACTICS",
+      "kind": "order",
+      "faction": "Germany",
+      "native_code": "lj",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 1,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "other_before_attack",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "less_or_equal",
+                "left": 1,
+                "right": {
+                  "expr": "countermeasure_active",
+                  "target": {
+                    "kind": "source"
+                  }
+                }
+              },
+              "then": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "subject_matches",
+                    "query": {
+                      "side": "enemy",
+                      "area": "board",
+                      "units_only": true,
+                      "unrevealed_covert": false
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "trigger_countermeasure",
+                      "target": {
+                        "kind": "source"
+                      }
+                    },
+                    {
+                      "op": "temporary",
+                      "target": {
+                        "kind": "all",
+                        "query": {
+                          "side": "enemy",
+                          "area": "board",
+                          "units_only": true,
+                          "unrevealed_covert": false,
+                          "min_attack": 1,
+                          "max_attack": 1
+                        }
+                      },
+                      "attack": -1
+                    },
+                    {
+                      "op": "temporary",
+                      "target": {
+                        "kind": "all",
+                        "query": {
+                          "side": "enemy",
+                          "area": "board",
+                          "units_only": true,
+                          "unrevealed_covert": false,
+                          "min_attack": 2
+                        }
+                      },
+                      "attack": -2
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "hand",
+          "turn_side": "enemy"
+        }
+      ],
+      "combat": {
+        "countermeasure": true
+      }
+    },
+    {
+      "id": "card_unit_fieseler_156",
+      "title": "FIESELER FI 156",
+      "kind": "fighter",
+      "faction": "Germany",
+      "native_code": "kA",
+      "tags": [
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 1,
+      "defense": 3,
+      "operation_cost": 1,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "end_turn",
+          "effects": [
+            {
+              "op": "activate_countermeasure",
+              "target": {
+                "kind": "random",
+                "query": {
+                  "side": "friendly",
+                  "area": "hand",
+                  "inactive_countermeasure": true
+                }
+              }
+            }
+          ],
+          "active_in": "board",
+          "turn_side": "friendly"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_heinkel_he_111_waw",
+      "title": "HEINKEL HE 111",
+      "kind": "bomber",
+      "faction": "Germany",
+      "native_code": "jJ",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 3,
+      "defense": 2,
+      "operation_cost": 2,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "after_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": {
+                "kind": "first",
+                "query": {
+                  "side": "enemy",
+                  "area": "board",
+                  "kind": "hq"
+                }
+              },
+              "amount": {
+                "expr": "distinct_kinds",
+                "side": "friendly",
+                "include_tanks": true
+              }
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_king_tiger_ii",
+      "title": "KING TIGER",
+      "kind": "tank",
+      "faction": "Germany",
+      "native_code": "jK",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 10,
+      "defense": 10,
+      "operation_cost": 4,
+      "cost": 12,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "kredits",
+              "side": "friendly",
+              "amount": {
+                "expr": "multiply",
+                "left": 2,
+                "right": {
+                  "expr": "count",
+                  "query": {
+                    "side": "friendly",
+                    "area": "board",
+                    "units_only": true,
+                    "faction": "Germany",
+                    "unrevealed_covert": false
+                  }
+                }
+              }
+            }
+          ],
+          "active_in": "board"
+        },
+        {
+          "on": "after_attack",
+          "effects": [
+            {
+              "op": "kredits",
+              "side": "friendly",
+              "amount": {
+                "expr": "multiply",
+                "left": 2,
+                "right": {
+                  "expr": "count",
+                  "query": {
+                    "side": "friendly",
+                    "area": "board",
+                    "units_only": true,
+                    "faction": "Germany",
+                    "unrevealed_covert": false
+                  }
+                }
+              }
+            }
+          ],
+          "active_in": "board"
+        },
+        {
+          "on": "move_to_frontline",
+          "effects": [
+            {
+              "op": "kredits",
+              "side": "friendly",
+              "amount": {
+                "expr": "multiply",
+                "left": 2,
+                "right": {
+                  "expr": "count",
+                  "query": {
+                    "side": "friendly",
+                    "area": "board",
+                    "units_only": true,
+                    "faction": "Germany",
+                    "unrevealed_covert": false
+                  }
+                }
+              }
+            }
+          ],
+          "active_in": "board"
+        }
+      ],
+      "combat": {
+        "armor": 2
+      }
+    },
+    {
+      "id": "card_unit_salamander",
+      "title": "SALAMANDER",
+      "kind": "fighter",
+      "faction": "Germany",
+      "native_code": "vg",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 2,
+      "defense": 3,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": true,
+      "effects": [
+        {
+          "on": "after_attack",
+          "effects": [
+            {
+              "op": "memory",
+              "target": {
+                "kind": "source"
+              },
+              "key": "world_at_war_salamander_removed",
+              "value": 1
+            },
+            {
+              "op": "remove",
+              "target": {
+                "kind": "source"
+              }
+            }
+          ],
+          "active_in": "board"
+        },
+        {
+          "on": "attack_stopped",
+          "effects": [
+            {
+              "op": "memory",
+              "target": {
+                "kind": "source"
+              },
+              "key": "world_at_war_salamander_removed",
+              "value": 1
+            },
+            {
+              "op": "remove",
+              "target": {
+                "kind": "source"
+              }
+            }
+          ],
+          "active_in": "board"
+        },
+        {
+          "on": "start_turn",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "and",
+                "conditions": [
+                  {
+                    "test": "less_or_equal",
+                    "left": {
+                      "expr": "memory",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "key": "world_at_war_salamander_removed"
+                    },
+                    "right": 1
+                  },
+                  {
+                    "test": "less_or_equal",
+                    "left": 1,
+                    "right": {
+                      "expr": "memory",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "key": "world_at_war_salamander_removed"
+                    }
+                  }
+                ]
+              },
+              "then": [
+                {
+                  "op": "create",
+                  "card": "card_unit_salamander",
+                  "side": "friendly",
+                  "zone": "support"
+                },
+                {
+                  "op": "memory",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "key": "world_at_war_salamander_removed",
+                  "value": null
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "discard",
+          "turn_side": "friendly"
+        }
+      ]
+    },
+    {
+      "id": "card_event_hasty_reinforcements",
+      "title": "HASTY REINFORCEMENTS",
+      "kind": "order",
+      "faction": "Soviet",
+      "native_code": "kK",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 1,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "memory",
+              "target": {
+                "kind": "source"
+              },
+              "key": "world_at_war_reinforcements",
+              "value": {
+                "expr": "turn"
+              }
+            }
+          ]
+        },
+        {
+          "on": "other_enter_play",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "and",
+                "conditions": [
+                  {
+                    "test": "less_or_equal",
+                    "left": {
+                      "expr": "memory",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "key": "world_at_war_reinforcements"
+                    },
+                    "right": {
+                      "expr": "turn"
+                    }
+                  },
+                  {
+                    "test": "less_or_equal",
+                    "left": {
+                      "expr": "turn"
+                    },
+                    "right": {
+                      "expr": "memory",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "key": "world_at_war_reinforcements"
+                    }
+                  }
+                ]
+              },
+              "then": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "subject_matches",
+                    "query": {
+                      "side": "friendly",
+                      "area": "board",
+                      "units_only": true,
+                      "unrevealed_covert": false
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "if",
+                      "condition": {
+                        "test": "not",
+                        "condition": {
+                          "test": "and",
+                          "conditions": [
+                            {
+                              "test": "less_or_equal",
+                              "left": {
+                                "expr": "event_method"
+                              },
+                              "right": 5
+                            },
+                            {
+                              "test": "less_or_equal",
+                              "left": 5,
+                              "right": {
+                                "expr": "event_method"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "then": [
+                        {
+                          "op": "roll_reinforcement",
+                          "target": {
+                            "kind": "subject"
+                          }
+                        }
+                      ],
+                      "otherwise": []
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "discard"
+        }
+      ]
+    },
+    {
+      "id": "card_event_machines_of_war",
+      "title": "MACHINES OF WAR",
+      "kind": "order",
+      "faction": "Soviet",
+      "native_code": "jV",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "recruit_deck_infantry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_event_monastyr",
+      "title": "MONASTYR",
+      "kind": "order",
+      "faction": "Soviet",
+      "native_code": "jW",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 8,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "all",
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "max_combat_keywords": 1,
+                  "unrevealed_covert": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_event_out_with_the_old",
+      "title": "OUT WITH THE OLD",
+      "kind": "order",
+      "faction": "Soviet",
+      "native_code": "vd",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 1,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "trigger_destruction",
+              "target": {
+                "kind": "chosen"
+              }
+            },
+            {
+              "op": "convert",
+              "target": {
+                "kind": "chosen"
+              },
+              "card": "card_unit_yak_9"
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "friendly",
+        "area": "board",
+        "units_only": true,
+        "faction": "Soviet",
+        "air_only": true,
+        "damaged_only": true
+      }
+    },
+    {
+      "id": "card_event_surazh_gate",
+      "title": "SURAZH GATE",
+      "kind": "order",
+      "faction": "Soviet",
+      "native_code": "jX",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "pin",
+              "target": {
+                "kind": "chosen"
+              }
+            },
+            {
+              "op": "damage",
+              "target": {
+                "kind": "all",
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "adjacent_to": {
+                    "kind": "chosen"
+                  },
+                  "unrevealed_covert": false
+                }
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true
+      }
+    },
+    {
+      "id": "card_unit_39th_rifle_regiment",
+      "title": "39th RIFLE REGIMENT",
+      "kind": "infantry",
+      "faction": "Soviet",
+      "native_code": "lm",
+      "tags": [
+        "rarity.Unique",
+        "reserved"
+      ],
+      "attack": 5,
+      "defense": 5,
+      "operation_cost": 1,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "take_control",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "enemy",
+        "area": "board",
+        "units_only": true,
+        "max_cost": 2,
+        "capturable": true
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_60th_cavalry_regiment",
+      "title": "60th CAVALRY REGIMENT",
+      "kind": "infantry",
+      "faction": "Soviet",
+      "native_code": "jZ",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 2,
+      "defense": 4,
+      "operation_cost": 1,
+      "cost": 2,
+      "blitz": false,
+      "combat": {
+        "limits_orders_per_turn": true
+      }
+    },
+    {
+      "id": "card_unit_bryansk_irregulars",
+      "title": "BRYANSK IRREGULARS",
+      "kind": "infantry",
+      "faction": "Soviet",
+      "native_code": "k0",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 0,
+      "defense": 6,
+      "operation_cost": 1,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "damaged",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "any",
+                  "area": "any",
+                  "units_only": true
+                }
+              },
+              "then": [
+                {
+                  "op": "record_damage_dealer"
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        },
+        {
+          "on": "before_start_turn",
+          "effects": [
+            {
+              "op": "record_damage_dealer",
+              "reset": true
+            }
+          ],
+          "active_in": "board",
+          "turn_side": "any"
+        },
+        {
+          "on": "other_reset",
+          "effects": [
+            {
+              "op": "record_damage_dealer",
+              "remove": true
+            }
+          ],
+          "active_in": "board"
+        },
+        {
+          "on": "death",
+          "effects": [
+            {
+              "op": "damage_recorded_dealers",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "combat": {
+        "guard": true
+      }
+    },
+    {
+      "id": "card_unit_ilyushin_10",
+      "title": "ILYUSHIN IL-10",
+      "kind": "fighter",
+      "faction": "Soviet",
+      "native_code": "ve",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 4,
+      "defense": 3,
+      "operation_cost": 1,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "death",
+          "effects": [
+            {
+              "op": "copy_last_destroyed_ground_unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_unit_p_39_airacobra",
+      "title": "LITTLE COBRA",
+      "kind": "fighter",
+      "faction": "Soviet",
+      "native_code": "vf",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 4,
+      "defense": 5,
+      "operation_cost": 2,
+      "cost": 3,
+      "blitz": true,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "random",
+                "query": {
+                  "side": "friendly",
+                  "area": "board",
+                  "units_only": true,
+                  "exclude_source": true,
+                  "unrevealed_covert": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_event_flight_to_oblivion",
+      "title": "FLIGHT TO OBLIVION",
+      "kind": "order",
+      "faction": "Japan",
+      "native_code": "vl",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "capture",
+              "target": {
+                "kind": "first",
+                "query": {
+                  "side": "friendly",
+                  "area": "deck",
+                  "units_only": true,
+                  "air_only": true,
+                  "deck_order": true
+                }
+              },
+              "effects": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "exists",
+                    "target": {
+                      "kind": "saved"
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "discard_cards",
+                      "target": {
+                        "kind": "saved"
+                      }
+                    },
+                    {
+                      "op": "repeat",
+                      "count": {
+                        "expr": "printed_attack",
+                        "target": {
+                          "kind": "saved"
+                        }
+                      },
+                      "effects": [
+                        {
+                          "op": "damage",
+                          "target": {
+                            "kind": "random",
+                            "query": {
+                              "side": "enemy",
+                              "area": "board",
+                              "unrevealed_covert": false
+                            }
+                          },
+                          "amount": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_unit_114th_infantry_regiment",
+      "title": "114th INFANTRY REGIMENT",
+      "kind": "infantry",
+      "faction": "Japan",
+      "native_code": "jQ",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 3,
+      "defense": 4,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "destruction_triggered",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "friendly",
+                  "area": "any",
+                  "units_only": true
+                }
+              },
+              "then": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "not",
+                    "condition": {
+                      "test": "and",
+                      "conditions": [
+                        {
+                          "test": "less_or_equal",
+                          "left": {
+                            "expr": "triggered_again"
+                          },
+                          "right": 1
+                        },
+                        {
+                          "test": "less_or_equal",
+                          "left": 1,
+                          "right": {
+                            "expr": "triggered_again"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "if",
+                      "condition": {
+                        "test": "not",
+                        "condition": {
+                          "test": "and",
+                          "conditions": [
+                            {
+                              "test": "not",
+                              "condition": {
+                                "test": "matches",
+                                "target": {
+                                  "kind": "source"
+                                },
+                                "query": {
+                                  "side": "friendly",
+                                  "area": "board",
+                                  "units_only": true,
+                                  "unrevealed_covert": false
+                                }
+                              }
+                            },
+                            {
+                              "test": "not",
+                              "condition": {
+                                "test": "and",
+                                "conditions": [
+                                  {
+                                    "test": "less_or_equal",
+                                    "left": {
+                                      "expr": "self_also_destroyed"
+                                    },
+                                    "right": 1
+                                  },
+                                  {
+                                    "test": "less_or_equal",
+                                    "left": 1,
+                                    "right": {
+                                      "expr": "self_also_destroyed"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "then": [
+                        {
+                          "op": "event_reply",
+                          "value": 1
+                        }
+                      ],
+                      "otherwise": []
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "any"
+        }
+      ],
+      "combat": {
+        "ambush": true,
+        "smokescreen": true
+      }
+    },
+    {
+      "id": "card_event_chasing_shadows",
+      "title": "CHASING SHADOWS",
+      "kind": "order",
+      "faction": "France",
+      "native_code": "k7",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 0,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "advance_units",
+              "target": {
+                "kind": "chosen"
+              },
+              "forced": true
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "support",
+        "units_only": true,
+        "can_advance": true
+      }
+    },
+    {
+      "id": "card_unit_1er_marins_commandos",
+      "title": "COMMANDOS KIEFFER",
+      "kind": "infantry",
+      "faction": "France",
+      "native_code": "jF",
+      "tags": [
+        "subtype.commando",
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 1,
+      "operation_cost": 1,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "other_gained_defense",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "friendly",
+                  "area": "board",
+                  "kind": "hq"
+                }
+              },
+              "then": [
+                {
+                  "op": "damage",
+                  "target": {
+                    "kind": "random",
+                    "query": {
+                      "side": "enemy",
+                      "area": "board",
+                      "unrevealed_covert": false
+                    }
+                  },
+                  "amount": 1
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        }
+      ],
+      "combat": {
+        "smokescreen": true,
+        "mobilize": true
+      }
+    },
+    {
+      "id": "card_unit_2e_rima",
+      "title": "2e RIMa",
+      "kind": "infantry",
+      "faction": "France",
+      "native_code": "jE",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 4,
+      "defense": 6,
+      "operation_cost": 1,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "end_turn",
+          "effects": [
+            {
+              "op": "grant_mobilize",
+              "target": {
+                "kind": "all",
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "adjacent_to": {
+                    "kind": "source"
+                  },
+                  "unrevealed_covert": false
+                }
+              }
+            }
+          ],
+          "active_in": "board",
+          "turn_side": "friendly"
+        }
+      ],
+      "combat": {
+        "guard": true
+      }
+    },
+    {
+      "id": "card_unit_43e_regiment_motorise",
+      "title": "43e RÉGIMENT MOTORISÉ",
+      "kind": "infantry",
+      "faction": "France",
+      "native_code": "li",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 4,
+      "defense": 5,
+      "operation_cost": 1,
+      "cost": 6,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "lose_mobilize",
+          "effects": [
+            {
+              "op": "heal",
+              "target": {
+                "kind": "all",
+                "query": {
+                  "side": "friendly",
+                  "area": "board",
+                  "units_only": true,
+                  "unrevealed_covert": false
+                }
+              },
+              "amount": 100000
+            }
+          ],
+          "active_in": "board"
+        }
+      ],
+      "suppression_exceptions": [
+        "lose_mobilize"
+      ],
+      "combat": {
+        "guard": true,
+        "mobilize": true
+      }
+    },
+    {
+      "id": "card_unit_farman_222",
+      "title": "FARMAN F.222",
+      "kind": "bomber",
+      "faction": "France",
+      "native_code": "lH",
+      "tags": [
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 1,
+      "defense": 2,
+      "operation_cost": 1,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "damage",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "enemy",
+                  "area": "board",
+                  "kind": "hq"
+                }
+              },
+              "then": [
+                {
+                  "op": "draw",
+                  "side": "friendly",
+                  "count": 1
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_76th_napoli",
+      "title": "76th NAPOLI",
+      "kind": "infantry",
+      "faction": "Italy",
+      "native_code": "ln",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 1,
+      "defense": 7,
+      "operation_cost": 1,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "source"
+              },
+              "stat": "attack",
+              "amount": {
+                "expr": "maximum",
+                "left": 0,
+                "right": {
+                  "expr": "subtract",
+                  "left": {
+                    "expr": "defense",
+                    "target": {
+                      "kind": "first",
+                      "query": {
+                        "side": "friendly",
+                        "area": "board",
+                        "kind": "hq"
+                      }
+                    }
+                  },
+                  "right": {
+                    "expr": "defense",
+                    "target": {
+                      "kind": "first",
+                      "query": {
+                        "side": "enemy",
+                        "area": "board",
+                        "kind": "hq"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_unit_7th_alpini",
+      "title": "7th ALPINI REGIMENT",
+      "kind": "infantry",
+      "faction": "Italy",
+      "native_code": "le",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 4,
+      "defense": 7,
+      "operation_cost": 2,
+      "cost": 6,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "damage",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "first",
+                "query": {
+                  "side": "friendly",
+                  "area": "board",
+                  "kind": "hq"
+                }
+              },
+              "stat": "defense",
+              "amount": {
+                "expr": "event_amount"
+              }
+            }
+          ],
+          "active_in": "board"
+        }
+      ],
+      "combat": {
+        "guard": true,
+        "alpine": true
+      }
+    },
+    {
+      "id": "card_event_hold_the_line",
+      "title": "HOLD THE LINE",
+      "kind": "order",
+      "faction": "Poland",
+      "native_code": "kH",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 1,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "other_move_to_frontline",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "less_or_equal",
+                "left": 1,
+                "right": {
+                  "expr": "countermeasure_active",
+                  "target": {
+                    "kind": "source"
+                  }
+                }
+              },
+              "then": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "subject_matches",
+                    "query": {
+                      "side": "enemy",
+                      "area": "front",
+                      "units_only": true
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "trigger_countermeasure",
+                      "target": {
+                        "kind": "source"
+                      }
+                    },
+                    {
+                      "op": "pin",
+                      "target": {
+                        "kind": "all",
+                        "query": {
+                          "side": "any",
+                          "area": "front",
+                          "units_only": true,
+                          "unrevealed_covert": false
+                        }
+                      }
+                    },
+                    {
+                      "op": "damage",
+                      "target": {
+                        "kind": "all",
+                        "query": {
+                          "side": "any",
+                          "area": "front",
+                          "units_only": true,
+                          "unrevealed_covert": false
+                        }
+                      },
+                      "amount": 1
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "hand",
+          "turn_side": "enemy"
+        }
+      ],
+      "combat": {
+        "countermeasure": true
+      }
+    },
+    {
+      "id": "card_event_orp_blyskawica",
+      "title": "ORP BŁYSKAWICA",
+      "kind": "order",
+      "faction": "Poland",
+      "native_code": "jT",
+      "tags": [
+        "subtype.navy",
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "less_or_equal",
+                "left": {
+                  "expr": "count",
+                  "query": {
+                    "side": "friendly",
+                    "area": "hand"
+                  }
+                },
+                "right": 8
+              },
+              "then": [
+                {
+                  "op": "capture",
+                  "target": {
+                    "kind": "random",
+                    "query": {
+                      "side": "enemy",
+                      "area": "deck",
+                      "kind": "order",
+                      "countermeasure": false,
+                      "deck_order": true
+                    }
+                  },
+                  "effects": [
+                    {
+                      "op": "if",
+                      "condition": {
+                        "test": "exists",
+                        "target": {
+                          "kind": "saved"
+                        }
+                      },
+                      "then": [
+                        {
+                          "op": "fresh_copy",
+                          "side": "friendly",
+                          "zone": "hand",
+                          "from": {
+                            "kind": "saved"
+                          }
+                        },
+                        {
+                          "op": "if",
+                          "condition": {
+                            "test": "exists",
+                            "target": {
+                              "kind": "created"
+                            }
+                          },
+                          "then": [
+                            {
+                              "op": "native_stat",
+                              "target": {
+                                "kind": "first",
+                                "query": {
+                                  "side": "friendly",
+                                  "area": "board",
+                                  "kind": "hq"
+                                }
+                              },
+                              "stat": "defense",
+                              "amount": {
+                                "expr": "kredit_cost",
+                                "target": {
+                                  "kind": "created"
+                                }
+                              }
+                            }
+                          ],
+                          "otherwise": []
+                        }
+                      ],
+                      "otherwise": []
+                    }
+                  ]
+                }
+              ],
+              "otherwise": []
+            }
+          ]
+        }
+      ],
+      "combat": {
+        "cipher": 2
+      }
+    },
+    {
+      "id": "card_event_lysander_pl",
+      "title": "LYSANDER PL",
+      "kind": "fighter",
+      "faction": "Poland",
+      "native_code": "jU",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 1,
+      "defense": 2,
+      "operation_cost": 1,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "before_other_played_from_hand",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "enemy",
+                  "area": "any",
+                  "card_seen": true,
+                  "countermeasure": false
+                }
+              },
+              "then": [
+                {
+                  "op": "damage",
+                  "target": {
+                    "kind": "first",
+                    "query": {
+                      "side": "enemy",
+                      "area": "board",
+                      "kind": "hq"
+                    }
+                  },
+                  "amount": 1
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        },
+        {
+          "on": "countermeasure_triggered",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "enemy",
+                  "area": "any",
+                  "card_seen": true,
+                  "countermeasure": true
+                }
+              },
+              "then": [
+                {
+                  "op": "damage",
+                  "target": {
+                    "kind": "first",
+                    "query": {
+                      "side": "enemy",
+                      "area": "board",
+                      "kind": "hq"
+                    }
+                  },
+                  "amount": 1
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        }
+      ],
+      "combat": {
+        "cipher": 2
+      }
+    },
+    {
+      "id": "card_unit_1st_grenadier_regiment",
+      "title": "1st GRENADIER REGIMENT",
+      "kind": "infantry",
+      "faction": "Poland",
+      "native_code": "qF",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 3,
+      "defense": 6,
+      "operation_cost": 3,
+      "cost": 6,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "other_damage",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "matches",
+                "target": {
+                  "kind": "instigator"
+                },
+                "query": {
+                  "side": "enemy",
+                  "area": "any",
+                  "units_only": true
+                }
+              },
+              "then": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "not",
+                    "condition": {
+                      "test": "and",
+                      "conditions": [
+                        {
+                          "test": "less_or_equal",
+                          "left": {
+                            "expr": "card_id",
+                            "target": {
+                              "kind": "subject"
+                            }
+                          },
+                          "right": {
+                            "expr": "card_id",
+                            "target": {
+                              "kind": "source"
+                            }
+                          }
+                        },
+                        {
+                          "test": "less_or_equal",
+                          "left": {
+                            "expr": "card_id",
+                            "target": {
+                              "kind": "source"
+                            }
+                          },
+                          "right": {
+                            "expr": "card_id",
+                            "target": {
+                              "kind": "subject"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "destroy",
+                      "target": {
+                        "kind": "instigator"
+                      }
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        }
+      ],
+      "combat": {
+        "guard": true
+      }
+    },
+    {
+      "id": "card_unit_2nd_infantry_regiment",
+      "title": "2nd INFANTRY REGIMENT",
+      "kind": "infantry",
+      "faction": "Poland",
+      "native_code": "wQ",
+      "tags": [
+        "rarity.Common"
+      ],
+      "attack": 5,
+      "defense": 4,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "matches",
+                "target": {
+                  "kind": "chosen"
+                },
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "ambush": true
+                }
+              },
+              "then": [
+                {
+                  "op": "keyword",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "keyword": "ambush",
+                  "enabled": true
+                }
+              ],
+              "otherwise": []
+            },
+            {
+              "op": "if",
+              "condition": {
+                "test": "matches",
+                "target": {
+                  "kind": "chosen"
+                },
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "blitz": true
+                }
+              },
+              "then": [
+                {
+                  "op": "keyword",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "keyword": "blitz",
+                  "enabled": true
+                }
+              ],
+              "otherwise": []
+            },
+            {
+              "op": "if",
+              "condition": {
+                "test": "matches",
+                "target": {
+                  "kind": "chosen"
+                },
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "fury": true
+                }
+              },
+              "then": [
+                {
+                  "op": "keyword",
+                  "target": {
+                    "kind": "source"
+                  },
+                  "keyword": "fury",
+                  "enabled": true
+                }
+              ],
+              "otherwise": []
+            },
+            {
+              "op": "if",
+              "condition": {
+                "test": "matches",
+                "target": {
+                  "kind": "chosen"
+                },
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "guard_only": true
+                }
+              },
+              "then": [
+                {
+                  "op": "grant_guard",
+                  "target": {
+                    "kind": "source"
+                  }
+                }
+              ],
+              "otherwise": []
+            },
+            {
+              "op": "if",
+              "condition": {
+                "test": "matches",
+                "target": {
+                  "kind": "chosen"
+                },
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "min_armor": 1
+                }
+              },
+              "then": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "test": "not",
+                    "condition": {
+                      "test": "matches",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "query": {
+                        "side": "any",
+                        "area": "board",
+                        "units_only": true,
+                        "min_armor": 1
+                      }
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "grant_armor",
+                      "target": {
+                        "kind": "source"
+                      },
+                      "amount": 1
+                    }
+                  ],
+                  "otherwise": []
+                }
+              ],
+              "otherwise": []
+            },
+            {
+              "op": "if",
+              "condition": {
+                "test": "matches",
+                "target": {
+                  "kind": "chosen"
+                },
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "shock": true
+                }
+              },
+              "then": [
+                {
+                  "op": "grant_shock",
+                  "target": {
+                    "kind": "source"
+                  }
+                }
+              ],
+              "otherwise": []
+            },
+            {
+              "op": "if",
+              "condition": {
+                "test": "matches",
+                "target": {
+                  "kind": "chosen"
+                },
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "units_only": true,
+                  "smokescreen": true
+                }
+              },
+              "then": [
+                {
+                  "op": "grant_smokescreen",
+                  "target": {
+                    "kind": "source"
+                  }
+                }
+              ],
+              "otherwise": []
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_p37los",
+      "title": "PZL.37 ŁOŚ",
+      "kind": "bomber",
+      "faction": "Poland",
+      "native_code": "lh",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 2,
+      "defense": 3,
+      "operation_cost": 2,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "other_death",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "friendly",
+                  "area": "discard",
+                  "units_only": true,
+                  "faction": "Poland",
+                  "air_only": true
+                }
+              },
+              "then": [
+                {
+                  "op": "create_random",
+                  "side": "friendly",
+                  "zone": "hand",
+                  "pool": [
+                    "card_unit_yak_9_pl",
+                    "card_unit_t_34_pol",
+                    "card_unit_sturmovik_pol",
+                    "card_unit_spitfire_mk_v_pol",
+                    "card_unit_sherman_firefly_pl",
+                    "card_unit_polish_sherman",
+                    "card_unit_polish_hurricane",
+                    "card_unit_fairey_battle_elit",
+                    "card_unit_2nd_infantry_regiment",
+                    "card_unit_1st_grenadier_regiment",
+                    "card_event_lysander_pl",
+                    "card_event_orp_orzel",
+                    "card_event_orp_blyskawica",
+                    "card_event_agency_africa"
+                  ]
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_sherman_firefly_pl",
+      "title": "M4 FIREFLY PL",
+      "kind": "tank",
+      "faction": "Poland",
+      "native_code": "qG",
+      "tags": [
+        "subtype.sherman",
+        "rarity.Uncommon"
+      ],
+      "attack": 5,
+      "defense": 4,
+      "operation_cost": 2,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "other_before_attack",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "matches",
+                "target": {
+                  "kind": "chosen"
+                },
+                "query": {
+                  "side": "friendly",
+                  "area": "board",
+                  "units_only": true,
+                  "unrevealed_covert": false
+                }
+              },
+              "then": [
+                {
+                  "op": "native_stat",
+                  "target": {
+                    "kind": "chosen"
+                  },
+                  "stat": "attack",
+                  "amount": 1
+                },
+                {
+                  "op": "native_stat",
+                  "target": {
+                    "kind": "chosen"
+                  },
+                  "stat": "defense",
+                  "amount": 1
+                }
+              ],
+              "otherwise": []
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_yak_9_pl",
+      "title": "YAK 9 PL",
+      "kind": "fighter",
+      "faction": "Poland",
+      "native_code": "mk",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 3,
+      "defense": 5,
+      "operation_cost": 2,
+      "cost": 4,
+      "blitz": true,
+      "auras": [
+        {
+          "target": {
+            "kind": "all",
+            "query": {
+              "side": "friendly",
+              "area": "board",
+              "units_only": true,
+              "exile": true,
+              "unrevealed_covert": false
+            }
+          },
+          "attack": 0,
+          "blitz": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[package]
+name = "headless_rng"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license-file = "../LICENSE"
+
+[lib]
+crate-type = ["rlib"]

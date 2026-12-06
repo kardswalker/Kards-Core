@@ -1,0 +1,1177 @@
+{
+ "card_event_air_superiority_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 6,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_amphibious_assault_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_assault_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_bloody_sickle_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 6,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_combined_arms_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_cup_of_tea_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 6,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_desert_push_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_desert_rats_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_for_prosperety_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_fortified_position_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_joint_operation_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_naval_bombardment_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_reinforcements_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_reserves_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_sneak_maneuver_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 5,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_supply_shipment_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 6,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_unity_is_strength_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 5,
+   "kredit_cost": -1
+  }
+ ],
+ "card_event_ural_factories_cam1": [
+  {
+   "id": 3,
+   "kredit_cost": -1
+  }
+ ],
+ "card_unit_1005th_rifles_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "defense": 1,
+   "add": [
+    "guard"
+   ]
+  },
+  {
+   "id": 6,
+   "kredit_cost": -2
+  }
+ ],
+ "card_unit_10th_guards_regiment_cam1": [
+  {
+   "id": 1,
+   "attack": 1
+  },
+  {
+   "id": 2,
+   "defense": 2
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 5,
+   "defense": 1,
+   "add": [
+    "guard"
+   ]
+  }
+ ],
+ "card_unit_164th_infantry_regiment_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 2,
+   "kredit_cost": -1
+  },
+  {
+   "id": 3,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 2
+  }
+ ],
+ "card_unit_1st_infantry_regiment_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 2,
+   "attack": 1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "defense": 1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "kredit_cost": -1,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 6,
+   "attack": 1,
+   "add": [
+    "fury"
+   ]
+  }
+ ],
+ "card_unit_1st_taipei_regiment_cam1": [
+  {
+   "id": 1,
+   "attack": 1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "defense": 1
+  },
+  {
+   "id": 5,
+   "attack": 2
+  },
+  {
+   "id": 6,
+   "defense": 2,
+   "add": [
+    "ambush"
+   ]
+  }
+ ],
+ "card_unit_30th_regiment_cam1": [
+  {
+   "id": 1,
+   "defense": 1,
+   "add": [
+    "ambush"
+   ]
+  },
+  {
+   "id": 2,
+   "add": [
+    "smokescreen"
+   ]
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1,
+   "attack": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 5,
+   "defense": 2,
+   "add": [
+    "guard"
+   ]
+  },
+  {
+   "id": 6,
+   "attack": 1,
+   "operation_cost": -1
+  }
+ ],
+ "card_unit_321st_rifles_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 2,
+   "add": [
+    "guard"
+   ]
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 6,
+   "attack": 2
+  }
+ ],
+ "card_unit_33rd_livorno_cam1": [
+  {
+   "id": 1,
+   "defense": 1,
+   "add": [
+    "guard"
+   ]
+  },
+  {
+   "id": 2,
+   "attack": 1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 5,
+   "kredit_cost": -1,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 6,
+   "attack": 2
+  }
+ ],
+ "card_unit_361_light_regiment_cam1": [
+  {
+   "id": 1,
+   "defense": 1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "add": [
+    "blitz"
+   ]
+  }
+ ],
+ "card_unit_3_fallschirmjager_cam1": [
+  {
+   "id": 1,
+   "attack": 1
+  },
+  {
+   "id": 2,
+   "add": [
+    "ambush"
+   ],
+   "defense": 1
+  },
+  {
+   "id": 3,
+   "add": [
+    "guard"
+   ]
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "add": [
+    "blitz"
+   ]
+  }
+ ],
+ "card_unit_48e_regiment_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 2,
+   "add": [
+    "smokescreen"
+   ]
+  },
+  {
+   "id": 3,
+   "attack": 1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "defense": 2
+  },
+  {
+   "id": 6,
+   "defense": 2,
+   "attack": 2
+  }
+ ],
+ "card_unit_7th_regiment_cam1": [
+  {
+   "id": 1,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 2,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "add": [
+    "smokescreen"
+   ]
+  },
+  {
+   "id": 5,
+   "add": [
+    "ambush"
+   ],
+   "attack": 1
+  },
+  {
+   "id": 6,
+   "defense": 1,
+   "add": [
+    "guard"
+   ]
+  }
+ ],
+ "card_unit_84th_infantry_cam1": [
+  {
+   "id": 2,
+   "defense": 2
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "defense": -2,
+   "attack": 3
+  }
+ ],
+ "card_unit_b_25h_cam1": [
+  {
+   "id": 1,
+   "add": [
+    "smokescreen"
+   ]
+  },
+  {
+   "id": 2,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 6,
+   "add": [
+    "blitz"
+   ]
+  }
+ ],
+ "card_unit_bt_7_cam1": [
+  {
+   "id": 1,
+   "attack": 1
+  },
+  {
+   "id": 2,
+   "add": [
+    "guard"
+   ]
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 6,
+   "defense": 1,
+   "add": [
+    "fury"
+   ]
+  }
+ ],
+ "card_unit_commandos_cam1": [
+  {
+   "id": 1,
+   "defense": 1
+  },
+  {
+   "id": 2,
+   "attack": 1,
+   "set_operation_cost": 0
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "defense": 2
+  },
+  {
+   "id": 5,
+   "attack": 1,
+   "add": [
+    "ambush"
+   ]
+  }
+ ],
+ "card_unit_daimler_mk_ii_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 2,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 3,
+   "set_operation_cost": 0
+  },
+  {
+   "id": 4,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "add": [
+    "guard"
+   ],
+   "defense": 1
+  }
+ ],
+ "card_unit_east_surray_regiment_cam1": [
+  {
+   "id": 1,
+   "attack": 1
+  },
+  {
+   "id": 2,
+   "defense": 2
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "defense": 2
+  },
+  {
+   "id": 5,
+   "add": [
+    "ambush",
+    "fury"
+   ]
+  },
+  {
+   "id": 6,
+   "set_operation_cost": 0,
+   "add": [
+    "blitz"
+   ]
+  }
+ ],
+ "card_unit_f4f_3_wildcat_cam1": [
+  {
+   "id": 1,
+   "attack": 1
+  },
+  {
+   "id": 2,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "defense": 2,
+   "add": [
+    "ambush"
+   ]
+  },
+  {
+   "id": 6,
+   "operation_cost": -1,
+   "add": [
+    "fury"
+   ]
+  }
+ ],
+ "card_unit_f4f_wildcat_cam1": [
+  {
+   "id": 1,
+   "defense": 1
+  },
+  {
+   "id": 2,
+   "add": [
+    "ambush"
+   ]
+  },
+  {
+   "id": 3,
+   "operation_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "attack": 1,
+   "defense": 1
+  }
+ ],
+ "card_unit_himeji_regiment_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 2,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "add": [
+    "guard"
+   ]
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 5,
+   "defense": 1,
+   "attack": 1
+  },
+  {
+   "id": 6,
+   "defense": 1,
+   "add": [
+    "ambush"
+   ]
+  }
+ ],
+ "card_unit_katyusha_cam1": [
+  {
+   "id": 1,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "add": [
+    "ambush"
+   ],
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "kredit_cost": -1,
+   "defense": 2
+  },
+  {
+   "id": 6,
+   "add": [
+    "fury"
+   ]
+  }
+ ],
+ "card_unit_kumamoto_regiment_cam1": [
+  {
+   "id": 1,
+   "attack": 1
+  },
+  {
+   "id": 2,
+   "add": [
+    "ambush"
+   ],
+   "defense": 1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "defense": 3
+  }
+ ],
+ "card_unit_lancashire_fusiliers_cam1": [
+  {
+   "id": 1,
+   "attack": 1
+  },
+  {
+   "id": 2,
+   "add": [
+    "guard"
+   ]
+  },
+  {
+   "id": 3,
+   "add": [
+    "smokescreen"
+   ]
+  },
+  {
+   "id": 4,
+   "attack": 1,
+   "defense": 1
+  }
+ ],
+ "card_unit_m3_stuart_cam1": [
+  {
+   "id": 2,
+   "defense": 1,
+   "add": [
+    "ambush"
+   ]
+  },
+  {
+   "id": 3,
+   "operation_cost": -1
+  },
+  {
+   "id": 4,
+   "attack": 1,
+   "defense": 1
+  },
+  {
+   "id": 5,
+   "kredit_cost": -1,
+   "add": [
+    "blitz"
+   ]
+  }
+ ],
+ "card_unit_marines_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 2,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "defense": 1,
+   "add": [
+    "guard"
+   ],
+   "remove": [
+    "smokescreen"
+   ]
+  }
+ ],
+ "card_unit_panzer_35_t_cam1": [
+  {
+   "id": 1,
+   "defense": 1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "set_operation_cost": 0,
+   "add": [
+    "ambush"
+   ]
+  },
+  {
+   "id": 6,
+   "attack": 2
+  }
+ ],
+ "card_unit_panzer_ii_a_cam1": [
+  {
+   "id": 1,
+   "operation_cost": -1
+  },
+  {
+   "id": 2,
+   "defense": 1,
+   "add": [
+    "ambush"
+   ]
+  },
+  {
+   "id": 4,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "kredit_cost": -1,
+   "add": [
+    "fury"
+   ]
+  },
+  {
+   "id": 6,
+   "defense": -2,
+   "attack": 2
+  }
+ ],
+ "card_unit_panzer_iv_g_cam1": [
+  {
+   "id": 1,
+   "attack": 1,
+   "add": [
+    "smokescreen"
+   ]
+  },
+  {
+   "id": 2,
+   "defense": 2,
+   "add": [
+    "guard"
+   ]
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 5,
+   "attack": 1,
+   "operation_cost": -1
+  }
+ ],
+ "card_unit_sally_cam1": [
+  {
+   "id": 1,
+   "add": [
+    "fury"
+   ]
+  },
+  {
+   "id": 2,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 5,
+   "kredit_cost": -1,
+   "defense": 3
+  },
+  {
+   "id": 6,
+   "operation_cost": -1,
+   "attack": 1
+  }
+ ],
+ "card_unit_sbd3_dauntless_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 2,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "add": [
+    "smokescreen"
+   ]
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 6,
+   "add": [
+    "blitz"
+   ]
+  }
+ ],
+ "card_unit_t19_howitzer_cam1": [
+  {
+   "id": 1,
+   "add": [
+    "smokescreen"
+   ]
+  },
+  {
+   "id": 2,
+   "defense": 2
+  },
+  {
+   "id": 3,
+   "operation_cost": -1
+  },
+  {
+   "id": 4,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "add": [
+    "blitz"
+   ]
+  }
+ ],
+ "card_unit_t_34_cam1": [
+  {
+   "id": 2,
+   "add": [
+    "smokescreen"
+   ]
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "operation_cost": -1
+  },
+  {
+   "id": 6,
+   "kredit_cost": -1,
+   "defense": 2
+  }
+ ],
+ "card_unit_type94_tk_cam1": [
+  {
+   "id": 1,
+   "attack": 1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1,
+   "defense": 1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 6,
+   "attack": 1,
+   "defense": 1
+  }
+ ],
+ "card_unit_type_93_cam1": [
+  {
+   "id": 1,
+   "defense": 2
+  },
+  {
+   "id": 2,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "attack": 1,
+   "add": [
+    "ambush"
+   ]
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 5,
+   "attack": 1,
+   "defense": 1
+  },
+  {
+   "id": 6,
+   "defense": 1,
+   "add": [
+    "smokescreen"
+   ]
+  }
+ ],
+ "card_unit_type_97_cam1": [
+  {
+   "id": 1,
+   "defense": 1
+  },
+  {
+   "id": 2,
+   "operation_cost": -1
+  },
+  {
+   "id": 3,
+   "kredit_cost": -1
+  },
+  {
+   "id": 4,
+   "kredit_cost": -1,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 6,
+   "defense": 1,
+   "attack": 1
+  }
+ ],
+ "card_unit_valentine_mk_iii_cam1": [
+  {
+   "id": 1,
+   "add": [
+    "blitz"
+   ]
+  },
+  {
+   "id": 2,
+   "add": [
+    "ambush"
+   ],
+   "attack": 1
+  },
+  {
+   "id": 3,
+   "add": [
+    "guard"
+   ],
+   "defense": 1
+  },
+  {
+   "id": 4,
+   "set_operation_cost": 1,
+   "attack": 1
+  },
+  {
+   "id": 5,
+   "kredit_cost": -1,
+   "defense": 1,
+   "attack": 1
+  }
+ ]
+}

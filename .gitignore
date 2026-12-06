@@ -1,0 +1,14 @@
+/target/
+/local-data/
+/engine/target/
+/rng/target/
+/kards_core/target/
+__pycache__/
+*.pyc
+*.jsonl
+*.jsonl.xz
+*.uasset
+*.uexp
+*.pak
+*.exe
+*.dll

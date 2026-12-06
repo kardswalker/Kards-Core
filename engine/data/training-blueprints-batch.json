@@ -1,0 +1,1068 @@
+{
+  "id": "training-blueprints-batch",
+  "version": 1,
+  "cards": [
+    {
+      "id": "card_event_critical_hit",
+      "title": "CRITICAL HIT",
+      "kind": "order",
+      "faction": "Soviet",
+      "native_code": "7N",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true,
+        "damaged_only": true
+      }
+    },
+    {
+      "id": "card_event_delaying_tactics",
+      "title": "DELAYING TACTICS",
+      "kind": "order",
+      "faction": "Britain",
+      "native_code": "0E",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "retreat",
+              "target": {
+                "kind": "all",
+                "query": {
+                  "side": "any",
+                  "area": "front",
+                  "units_only": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_event_night_witches",
+      "title": "NIGHT WITCHES",
+      "kind": "order",
+      "faction": "Soviet",
+      "native_code": "7V",
+      "tags": [
+        "rarity.Unique",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "create",
+              "card": "card_unit_polikarpov_po_2_ii",
+              "side": "friendly",
+              "zone": "hand"
+            },
+            {
+              "op": "create",
+              "card": "card_unit_polikarpov_po_2_ii",
+              "side": "friendly",
+              "zone": "hand"
+            },
+            {
+              "op": "create",
+              "card": "card_unit_polikarpov_po_2_ii",
+              "side": "friendly",
+              "zone": "hand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_event_red_october",
+      "title": "RED OCTOBER",
+      "kind": "order",
+      "faction": "Soviet",
+      "native_code": "83",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "chosen"
+              },
+              "stat": "attack",
+              "amount": 3
+            },
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "chosen"
+              },
+              "stat": "defense",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true,
+        "faction": "Soviet",
+        "kinds": [
+          "tank",
+          "infantry"
+        ]
+      }
+    },
+    {
+      "id": "card_event_resolute_defense",
+      "title": "RESOLUTE DEFENSE",
+      "kind": "order",
+      "faction": "Britain",
+      "native_code": "0u",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 1,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "chosen"
+              },
+              "stat": "attack",
+              "amount": 1
+            },
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "chosen"
+              },
+              "stat": "defense",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true,
+        "guard_only": true
+      }
+    },
+    {
+      "id": "card_event_sudden_strike",
+      "title": "SUDDEN STRIKE",
+      "kind": "order",
+      "faction": "Germany",
+      "native_code": "3e",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true,
+        "max_cost": 2
+      }
+    },
+    {
+      "id": "card_event_supply_shipment",
+      "title": "SUPPLY SHIPMENT",
+      "kind": "order",
+      "faction": "USA",
+      "native_code": "bI",
+      "tags": [
+        "rarity.Common"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "chosen"
+              },
+              "stat": "attack",
+              "amount": 2
+            },
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "chosen"
+              },
+              "stat": "defense",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "front",
+        "units_only": true
+      }
+    },
+    {
+      "id": "card_event_torpedo_attack",
+      "title": "TORPEDO ATTACK",
+      "kind": "order",
+      "faction": "USA",
+      "native_code": "bL",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "enemy",
+        "area": "front",
+        "units_only": true
+      }
+    },
+    {
+      "id": "card_event_usace",
+      "title": "USACE",
+      "kind": "order",
+      "faction": "USA",
+      "native_code": "bO",
+      "tags": [
+        "rarity.Common"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 0,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "chosen"
+              },
+              "stat": "attack",
+              "amount": 1
+            },
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "chosen"
+              },
+              "stat": "defense",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true,
+        "kinds": [
+          "tank",
+          "infantry"
+        ]
+      }
+    },
+    {
+      "id": "card_event_v1_flying_bomb",
+      "title": "V-1 FLYING BOMB",
+      "kind": "order",
+      "faction": "Germany",
+      "native_code": "f3",
+      "tags": [
+        "rarity.Unique",
+        "only_spawnable"
+      ],
+      "attack": 0,
+      "defense": 0,
+      "operation_cost": 0,
+      "cost": 0,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true,
+        "max_cost": 3
+      }
+    },
+    {
+      "id": "card_unit_52_k",
+      "title": "52-K",
+      "kind": "artillery",
+      "faction": "Soviet",
+      "native_code": "jY",
+      "tags": [
+        "rarity.Common",
+        "reserved"
+      ],
+      "attack": 2,
+      "defense": 2,
+      "operation_cost": 2,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "damage",
+              "target": {
+                "kind": "chosen"
+              },
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "enemy",
+        "area": "board",
+        "units_only": true,
+        "kinds": [
+          "fighter",
+          "bomber"
+        ]
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_5th_legions_regiment",
+      "title": "5th LEGIONS REGIMENT",
+      "kind": "infantry",
+      "faction": "Poland",
+      "native_code": "iz",
+      "tags": [
+        "rarity.Common"
+      ],
+      "attack": 1,
+      "defense": 3,
+      "operation_cost": 1,
+      "cost": 1,
+      "blitz": true,
+      "effects": [
+        {
+          "on": "survived_combat",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "source"
+              },
+              "stat": "attack",
+              "amount": 1
+            },
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "source"
+              },
+              "stat": "defense",
+              "amount": 1
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_7th_regiment",
+      "title": "7th REGIMENT",
+      "kind": "infantry",
+      "faction": "USA",
+      "native_code": "cD",
+      "tags": [
+        "rarity.Common"
+      ],
+      "attack": 3,
+      "defense": 6,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "move_to_frontline",
+          "effects": [
+            {
+              "op": "draw",
+              "side": "friendly",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_unit_83rd_naval_brigade",
+      "title": "83rd NAVAL BRIGADE",
+      "kind": "infantry",
+      "faction": "Soviet",
+      "native_code": "8T",
+      "tags": [
+        "rarity.Unique",
+        "reserved"
+      ],
+      "attack": 4,
+      "defense": 4,
+      "operation_cost": 1,
+      "cost": 6,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "combat": {
+        "ambush": true,
+        "guard": true
+      },
+      "targeting": {
+        "side": "enemy",
+        "area": "board",
+        "units_only": true,
+        "damaged_only": true
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_866th_rifles",
+      "title": "866th RIFLES",
+      "kind": "infantry",
+      "faction": "Soviet",
+      "native_code": "z4",
+      "tags": [
+        "rarity.Common"
+      ],
+      "attack": 3,
+      "defense": 2,
+      "operation_cost": 1,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "card_event_blast",
+              "side": "friendly",
+              "zone": "hand"
+            },
+            {
+              "op": "create",
+              "card": "card_event_blast",
+              "side": "friendly",
+              "zone": "hand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_unit_bloody_eleventh",
+      "title": "BLOODY ELEVENTH",
+      "kind": "infantry",
+      "faction": "Britain",
+      "native_code": "re",
+      "tags": [
+        "rarity.Common"
+      ],
+      "attack": 4,
+      "defense": 5,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "survived_combat",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "source"
+              },
+              "stat": "attack",
+              "amount": 2
+            },
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "source"
+              },
+              "stat": "defense",
+              "amount": 2
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_british_buffalo",
+      "title": "RAF BUFFALO Mk I",
+      "kind": "fighter",
+      "faction": "Britain",
+      "native_code": "hU",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 2,
+      "defense": 3,
+      "operation_cost": 2,
+      "cost": 2,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "survived_combat",
+          "effects": [
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "source"
+              },
+              "stat": "attack",
+              "amount": 1
+            },
+            {
+              "op": "native_stat",
+              "target": {
+                "kind": "source"
+              },
+              "stat": "defense",
+              "amount": 1
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_detached_battalion_4",
+      "title": "DETACHED BATTALION 4",
+      "kind": "infantry",
+      "faction": "Finland",
+      "native_code": "nf",
+      "tags": [
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 2,
+      "defense": 3,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "combat": {
+        "smokescreen": true,
+        "salvage": true
+      },
+      "targeting": {
+        "side": "enemy",
+        "area": "board",
+        "units_only": true,
+        "max_cost": 2
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_flammpanzer",
+      "title": "FLAMMPANZER",
+      "kind": "tank",
+      "faction": "Germany",
+      "native_code": "42",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 4,
+      "defense": 3,
+      "operation_cost": 2,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "destroy",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "enemy",
+        "area": "board",
+        "units_only": true,
+        "max_cost": 1
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_m16_halftrack",
+      "title": "M16 HALF-TRACK",
+      "kind": "tank",
+      "faction": "USA",
+      "native_code": "cV",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 2,
+      "defense": 2,
+      "operation_cost": 1,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "retreat",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "enemy",
+        "area": "board",
+        "units_only": true,
+        "kinds": [
+          "infantry",
+          "fighter",
+          "bomber"
+        ],
+        "retreatable_only": true
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_ox_and_bucks",
+      "title": "OX AND BUCKS",
+      "kind": "infantry",
+      "faction": "Britain",
+      "native_code": "mW",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 3,
+      "defense": 4,
+      "operation_cost": 1,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "damage",
+              "target": {
+                "kind": "chosen"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "combat": {
+        "salvage": true
+      },
+      "targeting": {
+        "side": "enemy",
+        "area": "board",
+        "units_only": true
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_p38_lightning_raf",
+      "title": "RAAF LIGHTNING F-4",
+      "kind": "fighter",
+      "faction": "Anzac",
+      "native_code": "1C",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 3,
+      "defense": 5,
+      "operation_cost": 2,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "retreat",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "enemy",
+        "area": "board",
+        "units_only": true,
+        "retreatable_only": true
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_p40_kittyhawk",
+      "title": "P-40 KITTYHAWK",
+      "kind": "fighter",
+      "faction": "Britain",
+      "native_code": "1D",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 2,
+      "defense": 3,
+      "operation_cost": 2,
+      "cost": 3,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "damage",
+              "target": {
+                "kind": "chosen"
+              },
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "enemy",
+        "area": "board",
+        "units_only": false,
+        "kinds": [
+          "infantry",
+          "tank",
+          "artillery",
+          "hq"
+        ]
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_panzer_iv_f2",
+      "title": "PANZER IV F2",
+      "kind": "tank",
+      "faction": "Germany",
+      "native_code": "4x",
+      "tags": [
+        "rarity.Uncommon",
+        "reserved"
+      ],
+      "attack": 5,
+      "defense": 5,
+      "operation_cost": 2,
+      "cost": 6,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "deploy",
+          "effects": [
+            {
+              "op": "retreat",
+              "target": {
+                "kind": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "targeting": {
+        "side": "any",
+        "area": "board",
+        "units_only": true,
+        "retreatable_only": true
+      },
+      "targeting_optional": true
+    },
+    {
+      "id": "card_unit_sykes_regulars",
+      "title": "SYKES REGULARS",
+      "kind": "infantry",
+      "faction": "USA",
+      "native_code": "sx",
+      "tags": [
+        "rarity.Unique"
+      ],
+      "attack": 7,
+      "defense": 5,
+      "operation_cost": 1,
+      "cost": 5,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "move_to_frontline",
+          "effects": [
+            {
+              "op": "draw",
+              "side": "friendly",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card_unit_t_60",
+      "title": "T-60",
+      "kind": "tank",
+      "faction": "Soviet",
+      "native_code": "h5",
+      "tags": [
+        "rarity.Uncommon"
+      ],
+      "attack": 2,
+      "defense": 4,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "card_unit_t_34",
+              "side": "friendly",
+              "zone": "hand"
+            }
+          ]
+        }
+      ],
+      "combat": {
+        "guard": true
+      }
+    },
+    {
+      "id": "card_unit_typhoon_mk_ib",
+      "title": "TYPHOON Mk IB",
+      "kind": "fighter",
+      "faction": "Britain",
+      "native_code": "1R",
+      "tags": [
+        "rarity.Rare",
+        "reserved"
+      ],
+      "attack": 5,
+      "defense": 4,
+      "operation_cost": 2,
+      "cost": 4,
+      "blitz": false,
+      "effects": [
+        {
+          "on": "other_retreat",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "subject_matches",
+                "query": {
+                  "side": "any",
+                  "area": "board",
+                  "ground_only": true
+                }
+              },
+              "then": [
+                {
+                  "op": "draw",
+                  "side": "friendly",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "active_in": "board"
+        }
+      ]
+    },
+    {
+      "id": "card_unit_zaza_division",
+      "title": "ZAZA DIVISION",
+      "kind": "infantry",
+      "faction": "Poland",
+      "native_code": "iM",
+      "tags": [
+        "rarity.Rare"
+      ],
+      "attack": 2,
+      "defense": 5,
+      "operation_cost": 1,
+      "cost": 4,
+      "blitz": true,
+      "effects": [
+        {
+          "on": "damaged",
+          "effects": [
+            {
+              "op": "if",
+              "condition": {
+                "test": "less_or_equal",
+                "left": 1,
+                "right": {
+                  "expr": "event_amount"
+                }
+              },
+              "then": [
+                {
+                  "op": "draw",
+                  "side": "friendly",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "combat": {
+        "fury": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,1072 @@
+{
+ "Apply The Buff": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "ApplyAndCorrectBuff": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "ApplyAttackBuff": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "ApplyBuff": {
+  "consistent_params": true,
+  "definitions": 4,
+  "void": true
+ },
+ "ApplyTheBuff": {
+  "consistent_params": false,
+  "definitions": 5,
+  "void": true
+ },
+ "BlockCardFromBeingPlayedFromHand": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ },
+ "CampaignOnEndOfGame": {
+  "consistent_params": true,
+  "definitions": 25,
+  "void": true
+ },
+ "CanOtherCardBeTargetted": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "CanPlayFromHand": {
+  "consistent_params": true,
+  "definitions": 439,
+  "void": false
+ },
+ "CheckAndApplyKreditBuff": {
+  "consistent_params": false,
+  "definitions": 2,
+  "void": true
+ },
+ "CheckAndUpdateCost": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "CheckFriendlyAirUnitsOnBoard": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "CheckFriendlyUnitsOnBoard": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "CheckHasUnitToSpawn": {
+  "consistent_params": true,
+  "definitions": 4,
+  "void": false
+ },
+ "CompareHandCards": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "CountFriendlyGuardUnits": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "CreateLightInfantryArr": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "CustomEvent": {
+  "consistent_params": true,
+  "definitions": 20,
+  "void": true
+ },
+ "CustomEventOnCardDealDamage": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "CustomOnDealDamageToSelf": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "DeactivateOtherHTDP": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "DeactivateOtherNFS": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "DeactivateOtherSniped": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "DisableDoubleCostAbility": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "DisableOtherFriendly7th": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "DiscardHighestCostCardBySide": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "EnableDoubleCostAbility": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "FilterCardsToScry": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "Get Random Unit on Board": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetBeforeAttackAttackBuff": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": false
+ },
+ "GetBeforeAttackDamage": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetBeforeAttackDefenseBuff": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ },
+ "GetChooseSpawnCards": {
+  "consistent_params": true,
+  "definitions": 36,
+  "void": false
+ },
+ "GetDefenseBuffFromAdjacentUnits": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetHighestBomberAttack": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetNumberInFrontline": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetOppositeUnitsOnBoard": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetPassiveDefenseBuff": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ },
+ "GetPlayFromHandDamage": {
+  "consistent_params": true,
+  "definitions": 129,
+  "void": false
+ },
+ "GetRandomBritishAir": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetRandomKreditCombo": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetReducedDamage": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetSeenCardsFromOppositeSide": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GetUSAUnitsAndKredits": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "GiveAlpineToLightInfantry": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "GiveCredits": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "GiveTwoKredits": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "Has Opposite Side Air On Board": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "IncOpCountAndCheckVeteran": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "IsValidHandTarget": {
+  "consistent_params": true,
+  "definitions": 20,
+  "void": false
+ },
+ "MoveCards": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ },
+ "NewEventDispatcher__DelegateSignature": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnAfterAttack": {
+  "consistent_params": true,
+  "definitions": 39,
+  "void": true
+ },
+ "OnAfterCardMovedToDeckFromHand": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnAfterChangeAttack": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnAfterDeckChanged": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": true
+ },
+ "OnAfterDefenseIsSet": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnAfterDestroyed": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": true
+ },
+ "OnAfterExtraKreditSlotGain": {
+  "consistent_params": true,
+  "definitions": 14,
+  "void": true
+ },
+ "OnAfterGainDefense": {
+  "consistent_params": true,
+  "definitions": 11,
+  "void": true
+ },
+ "OnAfterLeaveBoard": {
+  "consistent_params": true,
+  "definitions": 11,
+  "void": true
+ },
+ "OnAfterOtherCardAttacks": {
+  "consistent_params": true,
+  "definitions": 23,
+  "void": true
+ },
+ "OnAfterOtherCardChangeAttack": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnAfterOtherCardDefenseIsSet": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": true
+ },
+ "OnAfterOtherCardGainDefense": {
+  "consistent_params": true,
+  "definitions": 8,
+  "void": true
+ },
+ "OnAfterOtherCardLeaveBoardOrOwner": {
+  "consistent_params": true,
+  "definitions": 25,
+  "void": true
+ },
+ "OnAfterOtherCardMovedFromHandToDeck": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnAfterOtherCardOperactionCostBuffsReset": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnAfterOtherCardOperactionCostChanged": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnAfterOtherCardSuppressed": {
+  "consistent_params": true,
+  "definitions": 6,
+  "void": true
+ },
+ "OnAttackStopped": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnAttemptedDiscard": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": false
+ },
+ "OnBecomingVeteran": {
+  "consistent_params": true,
+  "definitions": 22,
+  "void": true
+ },
+ "OnBeforeAttack": {
+  "consistent_params": true,
+  "definitions": 13,
+  "void": true
+ },
+ "OnBeforeDestroyed": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnBeforeFullyRepaired": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "OnBeforeOtherCardAttacks": {
+  "consistent_params": true,
+  "definitions": 8,
+  "void": true
+ },
+ "OnBeforeOtherCardDeploymentTrigger": {
+  "consistent_params": true,
+  "definitions": 5,
+  "void": false
+ },
+ "OnBeforeOtherCardDestroyed": {
+  "consistent_params": true,
+  "definitions": 6,
+  "void": true
+ },
+ "OnBeforeOtherCardGainDefense": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ },
+ "OnBeforeOtherCardGainDefenseAfterAdd": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "OnBeforeOtherCardPlayedFromHand": {
+  "consistent_params": true,
+  "definitions": 42,
+  "void": true
+ },
+ "OnBeforeStartOfTurn": {
+  "consistent_params": true,
+  "definitions": 13,
+  "void": true
+ },
+ "OnCardDealDamage": {
+  "consistent_params": true,
+  "definitions": 28,
+  "void": false
+ },
+ "OnCardDealDamage_ModifyDamageDealt": {
+  "consistent_params": false,
+  "definitions": 33,
+  "void": false
+ },
+ "OnCardDrawnFromDeck": {
+  "consistent_params": true,
+  "definitions": 22,
+  "void": true
+ },
+ "OnCardLocationMoved": {
+  "consistent_params": true,
+  "definitions": 22,
+  "void": true
+ },
+ "OnCardReset": {
+  "consistent_params": true,
+  "definitions": 63,
+  "void": true
+ },
+ "OnCardRevealed": {
+  "consistent_params": true,
+  "definitions": 8,
+  "void": true
+ },
+ "OnCardSpawnedInHand": {
+  "consistent_params": true,
+  "definitions": 21,
+  "void": true
+ },
+ "OnCounterMeasureTriggered": {
+  "consistent_params": true,
+  "definitions": 14,
+  "void": false
+ },
+ "OnCreateCard": {
+  "consistent_params": true,
+  "definitions": 25,
+  "void": true
+ },
+ "OnCreateCardApplyCampaignUpgrades": {
+  "consistent_params": true,
+  "definitions": 55,
+  "void": true
+ },
+ "OnDealDamageAddDamageAfterCalc": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": false
+ },
+ "OnDeckShuffled": {
+  "consistent_params": true,
+  "definitions": 5,
+  "void": true
+ },
+ "OnDeploymentEffectTriggered": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "OnDestroyed": {
+  "consistent_params": true,
+  "definitions": 78,
+  "void": true
+ },
+ "OnDestructionEffectTriggered": {
+  "consistent_params": true,
+  "definitions": 4,
+  "void": false
+ },
+ "OnEndOfTurn": {
+  "consistent_params": true,
+  "definitions": 188,
+  "void": true
+ },
+ "OnEnterPlay": {
+  "consistent_params": true,
+  "definitions": 92,
+  "void": true
+ },
+ "OnFrontlineOwnershipChange": {
+  "consistent_params": true,
+  "definitions": 28,
+  "void": true
+ },
+ "OnFullyRepaired": {
+  "consistent_params": true,
+  "definitions": 10,
+  "void": true
+ },
+ "OnGainMobilize": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnHandTargetSelected": {
+  "consistent_params": true,
+  "definitions": 49,
+  "void": true
+ },
+ "OnIntelTriggered": {
+  "consistent_params": true,
+  "definitions": 6,
+  "void": true
+ },
+ "OnLeaveBoardOrOwner": {
+  "consistent_params": true,
+  "definitions": 66,
+  "void": true
+ },
+ "OnLoseMobilize": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": true
+ },
+ "OnMoveFromFrontline": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnMoveToFrontline": {
+  "consistent_params": true,
+  "definitions": 28,
+  "void": true
+ },
+ "OnOperationKreditsSpent": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnOtherCardAbilitiesChanged": {
+  "consistent_params": true,
+  "definitions": 10,
+  "void": true
+ },
+ "OnOtherCardAttackSwitchTarget": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ },
+ "OnOtherCardAttacks": {
+  "consistent_params": false,
+  "definitions": 19,
+  "void": false
+ },
+ "OnOtherCardBecomingVeteran": {
+  "consistent_params": true,
+  "definitions": 10,
+  "void": true
+ },
+ "OnOtherCardBlitzChanged": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnOtherCardConverted": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": false
+ },
+ "OnOtherCardCreatedAlterCard": {
+  "consistent_params": true,
+  "definitions": 11,
+  "void": true
+ },
+ "OnOtherCardDealDamage": {
+  "consistent_params": true,
+  "definitions": 27,
+  "void": true
+ },
+ "OnOtherCardDealDamageAddDamage": {
+  "consistent_params": true,
+  "definitions": 29,
+  "void": false
+ },
+ "OnOtherCardDealDamageAddDamageAfterCalc": {
+  "consistent_params": true,
+  "definitions": 15,
+  "void": false
+ },
+ "OnOtherCardDestroyed": {
+  "consistent_params": true,
+  "definitions": 69,
+  "void": true
+ },
+ "OnOtherCardDeveloped": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnOtherCardDiscarded": {
+  "consistent_params": true,
+  "definitions": 9,
+  "void": true
+ },
+ "OnOtherCardDrawnFromDeck": {
+  "consistent_params": true,
+  "definitions": 42,
+  "void": true
+ },
+ "OnOtherCardEnterPlay": {
+  "consistent_params": true,
+  "definitions": 85,
+  "void": true
+ },
+ "OnOtherCardForecasted": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnOtherCardFullyRepaired": {
+  "consistent_params": true,
+  "definitions": 5,
+  "void": true
+ },
+ "OnOtherCardKreditCostChanged": {
+  "consistent_params": true,
+  "definitions": 4,
+  "void": true
+ },
+ "OnOtherCardLeaveBoardOrOwner": {
+  "consistent_params": true,
+  "definitions": 40,
+  "void": true
+ },
+ "OnOtherCardLocationMoved": {
+  "consistent_params": true,
+  "definitions": 13,
+  "void": true
+ },
+ "OnOtherCardLoseSmokescreen": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": true
+ },
+ "OnOtherCardMoveFromFrontline": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": true
+ },
+ "OnOtherCardMoveToFrontline": {
+  "consistent_params": true,
+  "definitions": 19,
+  "void": true
+ },
+ "OnOtherCardMovedToLocationInHand": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnOtherCardOperationKreditsSpent": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": true
+ },
+ "OnOtherCardPlayedFromHand": {
+  "consistent_params": true,
+  "definitions": 129,
+  "void": true
+ },
+ "OnOtherCardReceiveDamage": {
+  "consistent_params": true,
+  "definitions": 8,
+  "void": true
+ },
+ "OnOtherCardReset": {
+  "consistent_params": true,
+  "definitions": 39,
+  "void": true
+ },
+ "OnOtherCardRetreat": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ },
+ "OnOtherCardRevealed": {
+  "consistent_params": true,
+  "definitions": 5,
+  "void": true
+ },
+ "OnOtherCardSalvaged": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnOtherCardSpawnedInHand": {
+  "consistent_params": true,
+  "definitions": 30,
+  "void": true
+ },
+ "OnOtherCardSuppressed": {
+  "consistent_params": true,
+  "definitions": 19,
+  "void": true
+ },
+ "OnOtherCardSurvivedCombat": {
+  "consistent_params": true,
+  "definitions": 6,
+  "void": true
+ },
+ "OnOtherCovertCardPlayedFromHand": {
+  "consistent_params": true,
+  "definitions": 15,
+  "void": true
+ },
+ "OnOtherCovertCardSpawned": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnOtherUnitPinned": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnOtherUnitUnpinned": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "OnPincerEffectApplied": {
+  "consistent_params": true,
+  "definitions": 15,
+  "void": true
+ },
+ "OnPincerEffectReceived": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "OnPincerEffectRemoved": {
+  "consistent_params": true,
+  "definitions": 13,
+  "void": true
+ },
+ "OnPlayedFromHand": {
+  "consistent_params": true,
+  "definitions": 994,
+  "void": true
+ },
+ "OnReceiveDamage": {
+  "consistent_params": true,
+  "definitions": 15,
+  "void": true
+ },
+ "OnStartOfGame": {
+  "consistent_params": true,
+  "definitions": 43,
+  "void": true
+ },
+ "OnStartOfTurn": {
+  "consistent_params": false,
+  "definitions": 156,
+  "void": true
+ },
+ "OnSuccesfulDiscard": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": true
+ },
+ "OnSuppressed": {
+  "consistent_params": true,
+  "definitions": 46,
+  "void": true
+ },
+ "OnSurvivedCombat": {
+  "consistent_params": true,
+  "definitions": 9,
+  "void": true
+ },
+ "OrdersPlayedThisTurnBySide": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "PickRandomCard": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "Random Card": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": false
+ },
+ "RandomChooseA_Tank": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "RandomChooseCards": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "Random_3_SovietUnits": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "RandomlyChooseTank": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "Remove the Buff": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "RemoveAttackBuff": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "RemoveBuff": {
+  "consistent_params": true,
+  "definitions": 5,
+  "void": true
+ },
+ "RemoveFriendlyIfNoEnemies": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "RemoveTheBuff": {
+  "consistent_params": false,
+  "definitions": 4,
+  "void": true
+ },
+ "SelfCustomEventOnCardDealDamage": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "ShouldHighlightInHand": {
+  "consistent_params": true,
+  "definitions": 60,
+  "void": false
+ },
+ "ShouldSpawnFrontline": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "ShouldTriggerAbility": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "SpawnCopy": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "SpawnShermanInHand": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "SpawnUnitsWithKreditCombo": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "SweepBattlefield": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "TriggerMultipleDeploymentEffects": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "UpdateBuff": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "_DoOnCardPlayedOrGotchaTriggered": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "_checkAndSetBuff": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "_isBigRedOne": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "_onCardDefenseChanged": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "alreadyHasTheAbility": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "anyFriendlyA6M2Active": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "anyOrderPlayedThisTurn": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "checkAndUpdateBuff": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "checkAndUpdateBuffOnAllCards": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "checkAndUpdateBuffOnCard": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "clearBuffs": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "clearTargetCard": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": true
+ },
+ "didPlayBritishInfantryLastTurn": {
+  "consistent_params": true,
+  "definitions": 5,
+  "void": false
+ },
+ "doIControl3opCostUnit": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "findPairOfUnits": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "getMoveReason": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "getPossibleCardsFromStaticCards": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "getSkirmishBP": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "getTwoCardsFromPossibleCards": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "getUnpinnedEnemyUnits": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "getUnseenCardsOppositeSide": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "get_adjacent_japan_units_count": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "get_adjacent_unit_count": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ },
+ "hasGuardAdjacentUnit": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ },
+ "hasPlayedOrderThisTurn": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "initVariables": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "isAlreadyAffectedByOtherGreater": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "isAlreadyAffectedByOtherReckless": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "isAlreadyAffectedByOtherYamato": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "isPattonPlayedThisTurn": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": false
+ },
+ "isSecondOrderThisTurn": {
+  "consistent_params": true,
+  "definitions": 3,
+  "void": false
+ },
+ "onOtherCardSentFromHandToDeck": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "updateBuffs": {
+  "consistent_params": true,
+  "definitions": 1,
+  "void": true
+ },
+ "updateCustomJsonIfNeeded": {
+  "consistent_params": true,
+  "definitions": 2,
+  "void": false
+ }
+}

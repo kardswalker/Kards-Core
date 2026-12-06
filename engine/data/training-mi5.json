@@ -1,0 +1,37 @@
+{
+  "id": "card_event_mi_5",
+  "title": "MI5",
+  "kind": "order",
+  "faction": "Britain",
+  "cost": 3,
+  "operation_cost": 0,
+  "attack": 0,
+  "defense": 0,
+  "blitz": false,
+  "native_code": "0l",
+  "effects": [
+    {
+      "on": "deploy",
+      "effects": [
+        {
+          "op": "move_card",
+          "target": {
+            "kind": "random",
+            "query": {
+              "side": "enemy",
+              "area": "hand"
+            }
+          },
+          "zone": "deck",
+          "reset": true,
+          "top": true
+        },
+        {
+          "op": "draw",
+          "side": "friendly",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
