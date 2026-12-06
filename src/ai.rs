@@ -3331,7 +3331,7 @@ mod headless_training_tests {
     }
 
     #[test]
-    fn pvp_aerosani_targets_ground_units_and_can_splash_the_enemy_hq() {
+    fn pvp_aerosani_hits_enemy_ground_units_or_hq_and_their_neighbors() {
         let ai = core();
         let mut m = game(&ai, vec![
             native_card(&ai, 10, "card_event_aerosani", Side::Left, Zone::Hand),
@@ -3341,10 +3341,21 @@ mod headless_training_tests {
         let positions = &mut m.state.battle.as_mut().unwrap().positions;
         positions.insert(51, 1);
         positions.insert(52, 2);
-        for target in [41, 52] {
+        for target in [1, 52] {
             let bad = wire(&ai, &m, "PC", json!({"0":10,"1":0,"2":target,"3":0,"4":"Bq"}));
             assert!(m.accept(&ai, &bad).is_err());
         }
+        let mut hq_target = m.clone();
+        let positions = &mut hq_target.state.battle.as_mut().unwrap().positions;
+        positions.extend([(51, 0), (41, 1), (52, 2)]);
+        assert!(ai.core.legal(&hq_target.state).unwrap().iter().any(|cmd|
+            cmd.kind == ActionKind::Deploy && cmd.card_id == 10 && cmd.target_id == 41));
+        let hit = wire(&ai, &hq_target, "PC", json!({"0":10,"1":0,"2":41,"3":0,"4":"Bq"}));
+        hq_target.accept(&ai, &hit).unwrap();
+        assert_eq!(hq_target.card(41).unwrap().defense, 18);
+        assert_eq!(hq_target.card(51).unwrap().zone, Zone::Discard);
+        assert_eq!(hq_target.card(52).unwrap().zone, Zone::Discard);
+
         let hit = wire(&ai, &m, "PC", json!({"0":10,"1":0,"2":51,"3":0,"4":"Bq"}));
         m.accept(&ai, &hit).unwrap();
         assert_eq!(m.card(41).unwrap().defense, 18);

@@ -5717,8 +5717,19 @@
       "targeting": {
         "side": "enemy",
         "area": "board",
-        "units_only": true,
-        "ground_only": true
+        "any_of": [
+          {
+            "side": "enemy",
+            "area": "board",
+            "units_only": true,
+            "ground_only": true
+          },
+          {
+            "side": "enemy",
+            "area": "board",
+            "kind": "hq"
+          }
+        ]
       }
     },
     {

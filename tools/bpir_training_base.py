@@ -1414,7 +1414,9 @@ def breakthrough_candidate_recipes():
         otherwise=seen("event_stalin_organ") * 3), choose_one_count=2)
     yield "event_aerosani", deploy(effect("capture", target=target("all", query("enemy", "board",
         adjacent_to=CHOSEN)), effects=[hit(CHOSEN, 2), hit({"kind": "saved"}, 2)]),
-        required=board("enemy", ground_only=True))
+        required=query("enemy", "board", any_of=[
+            board("enemy", ground_only=True), query("enemy", "board", kind="hq"),
+        ]))
     def ammo(zone):
         to = all_units("friendly", zone)
         return [effect("kredit_cost", target=to, amount=-1), effect("operation_cost", target=to, amount=-1)]
