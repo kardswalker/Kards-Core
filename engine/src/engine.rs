@@ -2580,7 +2580,7 @@ impl<'a> Transaction<'a> {
             card,
             side: relative,
             zone: Zone::Support,
-            give_blitz: false,
+            give_blitz: false, muster: false,
                             position: None,
         };
         self.execute(&[effect], &Context::source(id), depth + 1)
@@ -2699,7 +2699,7 @@ impl<'a> Transaction<'a> {
         if card.zone != Zone::Deck { return Ok(()); }
         if self.core.def(card)?.combat.as_ref().is_some_and(|combat| combat.spawn_copy_on_deck_discard) {
             let create = Effect::Create { card: card.definition.clone(), side: RelativeSide::Friendly,
-                zone: Zone::Support, position: None, give_blitz: false };
+                zone: Zone::Support, position: None, give_blitz: false, muster: false };
             self.execute(&[create], &Context::source(id), 0)?;
         }
         // Deck discards do not run hand-discard redirects.
@@ -3191,7 +3191,7 @@ impl<'a> Transaction<'a> {
     }
 
     fn spawn_pool_card(&mut self, card: String, zone: Zone, give_blitz: bool, ctx: &Context, depth: usize) -> Result<()> {
-        self.execute(&[Effect::Create { card, zone, give_blitz, side: RelativeSide::Friendly, position: None }], ctx, depth + 1)
+        self.execute(&[Effect::Create { card, zone, give_blitz, muster: false, side: RelativeSide::Friendly, position: None }], ctx, depth + 1)
     }
 
     fn choose_card(&mut self, candidates: &[i32]) -> Result<Option<i32>> {
@@ -3975,9 +3975,9 @@ impl<'a> Transaction<'a> {
                     let Some(pick) = advanced::choose(self.state, &candidates)? else { continue; };
                     inherited_destruction = Some(pool);
                     Some(Effect::Create { card: pool[pick as usize].clone(), side: RelativeSide::Friendly,
-                        zone: Zone::Support, give_blitz: false, position: None })
+                        zone: Zone::Support, give_blitz: false, muster: false, position: None })
                 }
-                Effect::CreateSelected {side,zone}=>Some(Effect::Create{card:ctx.selected_definition.clone().ok_or("No static card selected")?,side:*side,zone:*zone,give_blitz:false,position:None}),
+                Effect::CreateSelected {side,zone}=>Some(Effect::Create{card:ctx.selected_definition.clone().ok_or("No static card selected")?,side:*side,zone:*zone,give_blitz:false, muster: false,position:None}),
                 Effect::FreshCopy {from,side,zone,give_blitz,position,to_original_owner}=>{
                     let ids=self.targets(from,ctx,false)?;
                     if ids.len()!=1 {return Err("Fresh copy needs exactly one source".into());}
@@ -3994,7 +3994,7 @@ impl<'a> Transaction<'a> {
                         Some(Effect::CreateInDeck { card: c.definition.clone(), side, count: Number::Constant(1),
                             bottom: false, shuffle: false, random_position: false })
                     } else {
-                        Some(Effect::Create{card:c.definition.clone(),side,zone:*zone,give_blitz:*give_blitz,position:position.clone()})
+                        Some(Effect::Create{card:c.definition.clone(),side,zone:*zone,give_blitz:*give_blitz, muster: false,position:position.clone()})
                     }
                 },
                 Effect::CopyToOwnerDeck { target, count } => {
@@ -4015,7 +4015,7 @@ impl<'a> Transaction<'a> {
                     if creation_veteran.is_none() { continue; }
                     creation_salvage = source.script.as_ref().and_then(|m| m.salvaged.as_ref()).cloned();
                     Some(Effect::Create { card: source.definition.clone(), side: RelativeSide::Friendly,
-                        zone: source.zone, give_blitz: false,
+                        zone: source.zone, give_blitz: false, muster: false,
                         position: Some(Number::Constant(advanced::position(self.state, source.id) + 1)) })
                 },
                 _=>None,
@@ -4325,7 +4325,7 @@ impl<'a> Transaction<'a> {
                         for _ in ids {
                             self.execute(&[Effect::Create { card: card.clone(), zone,
                                 side: if side == owner { RelativeSide::Friendly } else { RelativeSide::Enemy },
-                                give_blitz: false, position: None }], ctx, depth+1)?;
+                                give_blitz: false, muster: false, position: None }], ctx, depth+1)?;
                             self.reactions()?;
                         }
                     }
@@ -4340,7 +4340,7 @@ impl<'a> Transaction<'a> {
                                 matches!(definition.kind, Kind::Infantry | Kind::Tank | Kind::Artillery))));
                     if let Some(record) = found {
                         self.execute(&[Effect::Create { card: record.definition.clone(), side: RelativeSide::Friendly,
-                            zone: Zone::Support, give_blitz: false, position: None }], ctx, depth + 1)?;
+                            zone: Zone::Support, give_blitz: false, muster: false, position: None }], ctx, depth + 1)?;
                     }
                 }
                 Effect::RecruitDeckInfantry => {
@@ -4350,7 +4350,7 @@ impl<'a> Transaction<'a> {
                         && self.core.defs[&card.definition].kind == Kind::Infantry).cloned();
                     if let Some(card) = infantry {
                         let effect = Effect::Create { card: card.definition.clone(), side: RelativeSide::Friendly,
-                            zone: Zone::Support, give_blitz: false, position: Some(Number::Constant(0)) };
+                            zone: Zone::Support, give_blitz: false, muster: false, position: Some(Number::Constant(0)) };
                         let first_new = self.state.cards.len();
                         self.execute(&[effect], ctx, depth + 1)?;
                         if card.script.as_ref().is_some_and(|script| script.gold) {
@@ -4444,7 +4444,7 @@ impl<'a> Transaction<'a> {
                         if self.support_count(side) >= 5 { break; }
                         let position = place_beside_headquarters.then(|| Number::Constant(advanced::position(self.state, headquarters) + 1));
                         let defense = self.core.defs[&card].defense;
-                        self.execute(&[Effect::Create { card, zone: Zone::Support, give_blitz: false,
+                        self.execute(&[Effect::Create { card, zone: Zone::Support, give_blitz: false, muster: false,
                             side: RelativeSide::Friendly, position }], ctx, depth + 1)?;
                         if *damage_headquarters {
                             self.execute(&[Effect::Damage { target: Target::Id { value: Box::new(Number::Constant(headquarters)) },
@@ -4914,7 +4914,7 @@ impl<'a> Transaction<'a> {
                 }
                 Effect::CreateSelected {side,zone} => {
                     let definition=ctx.selected_definition.clone().ok_or("No static card selected")?;
-                    self.execute(&[Effect::Create{card:definition,side:*side,zone:*zone,give_blitz:false,position:None}],ctx,depth+1)?;
+                    self.execute(&[Effect::Create{card:definition,side:*side,zone:*zone,give_blitz:false, muster: false,position:None}],ctx,depth+1)?;
                 },
                 Effect::BorrowDestruction {target} => {
                     let owner = self.side(RelativeSide::Friendly, ctx)?;
@@ -5251,7 +5251,7 @@ impl<'a> Transaction<'a> {
                             card: candidates[at as usize].clone(),
                             side: *side,
                             zone: *zone,
-                            give_blitz: *give_blitz,
+                            give_blitz: *give_blitz, muster: false,
                             position: None,
                         };
                         self.execute(&[effect], ctx, depth + 1)?;
@@ -5650,7 +5650,7 @@ impl<'a> Transaction<'a> {
                     for _ in 0..discarded {
                         self.execute(&[
                             Effect::Create { card: card.clone(), side: RelativeSide::Friendly,
-                                zone: Zone::Hand, give_blitz: false, position: None },
+                                zone: Zone::Hand, give_blitz: false, muster: false, position: None },
                             Effect::OperationBase { target: Target::Created,
                                 value: Number::Constant(*operation_cost) },
                         ], ctx, depth + 1)?;
@@ -6007,6 +6007,7 @@ impl<'a> Transaction<'a> {
                     zone,
                     give_blitz,
                     position,
+                    muster,
                 } => {
                     ctx.created = None;
                     ctx.created_all.clear();
@@ -6126,6 +6127,7 @@ impl<'a> Transaction<'a> {
                             ));
                         }
                         if matches!(zone, Zone::Support | Zone::Front) {
+                            let entry_method = if *muster { 6 } else { 3 };
                             let covert=self.core.defs[&self.state.cards[index(self.state,id)?].definition].combat.as_ref().is_some_and(|c|c.covert);
                             if covert {self.events.push_back(Event::local(Trigger::OtherCovertSpawned,id,Some(id),Some(ctx.source),0));}else{
                             self.events.push_back(Event::local(
@@ -6134,8 +6136,8 @@ impl<'a> Transaction<'a> {
                                 Some(id),
                                 None,
                                 0,
-                            ).method(3));
-                            self.events.push_back(Event::local(Trigger::OtherEnterPlay,id,Some(id),None,0).method(3));
+                            ).method(entry_method));
+                            self.events.push_back(Event::local(Trigger::OtherEnterPlay,id,Some(id),None,0).method(entry_method));
                             }
                             self.events.push_back(Event::local(Trigger::LocationMoved,id,Some(id),Some(ctx.source),0).movement(0,native_location(&self.state.cards[index(self.state,id)?]),12));
                             self.events.push_back(Event::local(Trigger::OtherLocationMoved,id,Some(id),Some(ctx.source),0).movement(0,native_location(&self.state.cards[index(self.state,id)?]),12));

@@ -86,12 +86,20 @@ impl Ai {
         struct NativeCardFlags {
             id: String,
             flags: HashMap<String, bool>,
+            #[serde(rename = "cardSet")]
+            card_set: String,
             #[serde(rename = "gameplayTags")]
             gameplay_tags: Vec<String>,
             raw: NativePrintedProperties,
         }
         #[derive(serde::Deserialize)]
         struct NativePrintedProperties {
+            #[serde(default)]
+            attack: i32,
+            #[serde(default)]
+            defense: i32,
+            #[serde(default)]
+            kredits: i32,
             #[serde(rename = "operationCost", default)]
             operation_cost: i32,
             #[serde(default)]
@@ -102,8 +110,29 @@ impl Ai {
             exile_nation: Option<String>,
         }
         let catalog: Vec<NativeCardFlags> = serde_json::from_str(&data.read("training_cards.json")?).map_err(|e| format!("training card flags: {e}"))?;
+        let call_to_arms = catalog.iter().any(|card| card.card_set == "CallToArms");
+        if call_to_arms {
+            let expansion: Pack = serde_json::from_str(include_str!("../engine/data/training-call-to-arms.json"))
+                .map_err(|error| format!("training-call-to-arms: {error}"))?;
+            defs.extend(expansion.cards.into_iter().map(|definition| (definition.id.clone(), definition)));
+        }
         for card in catalog {
             if let Some(definition) = defs.get_mut(&card.id) {
+                if call_to_arms {
+                    match card.id.as_str() {
+                        "card_event_form_battle_line" | "card_event_out_of_the_sun"
+                        | "card_event_rally_caledonia" | "card_event_repel_the_attack"
+                        | "card_unit_queens_own" => definition.cost = card.raw.kredits,
+                        "card_unit_1er_marins_commandos" => {
+                            definition.attack = card.raw.attack;
+                            definition.defense = card.raw.defense;
+                        }
+                        "card_unit_73e_regiment_infanterie" | "card_unit_a5m4_claude" => {
+                            definition.attack = card.raw.attack;
+                        }
+                        _ => {}
+                    }
+                }
                 if !matches!(definition.kind, Kind::Order | Kind::Hq) {
                     definition.operation_cost = card.raw.operation_cost;
                 }
@@ -1026,6 +1055,54 @@ mod headless_training_tests {
     fn core() -> Ai {
         let library = ClientData::from_env();
         Ai::load_training(&library).unwrap()
+    }
+
+    #[test]
+    #[ignore = "requires locally exported Call to Arms client tables"]
+    fn call_to_arms_muster_spending_and_balance() {
+        let ai = Ai::load_training(&ClientData::new("local-data/call-to-arms")).unwrap();
+        let old = core();
+        assert!(!old.knows("card_event_napalm_inv"));
+        assert_eq!(old.core.defs["card_event_form_battle_line"].cost, 4);
+        assert_eq!(ai.core.defs["card_event_form_battle_line"].cost, 3);
+        assert_eq!(ai.core.defs["card_unit_a5m4_claude"].attack, 1);
+        assert!(ai.core.defs["card_unit_m24_chaffee"].blitz);
+        assert!(!ai.knows("card_event_code_talkers"));
+
+        let play = |mirror: &mut Mirror, definition: &str| {
+            let code = ai.core.defs[definition].native_code.as_deref().unwrap();
+            let action = wire(&ai, mirror, "PC", json!({"0":10,"1":1,"2":0,"3":0,"4":code}));
+            mirror.accept(&ai, &action).unwrap();
+        };
+
+        let mut muster = game(&ai, vec![
+            native_card(&ai, 10, "card_event_defense_council", Side::Left, Zone::Hand),
+            native_card(&ai, 11, "card_unit_211th_basargino_inv", Side::Left, Zone::Support),
+        ]);
+        play(&mut muster, "card_event_defense_council");
+        let forces: Vec<_> = muster.state.cards.iter()
+            .filter(|card| card.definition == "card_unit_neutral_force" && card.zone == Zone::Support)
+            .collect();
+        assert_eq!(forces.len(), 2);
+        for force in forces {
+            assert_eq!(force.attack, 3);
+            let script = force.script.as_ref().unwrap();
+            assert!(script.granted_shock);
+            assert_eq!(script.mobilize, Some(true));
+        }
+
+        for (available, remaining, hq) in [(15, 7, 20), (16, 0, 8)] {
+            let mut napalm = game(&ai, vec![
+                native_card(&ai, 10, "card_event_napalm_inv", Side::Left, Zone::Hand),
+                native_card(&ai, 51, "card_unit_light_infantry", Side::Right, Zone::Support),
+            ]);
+            napalm.state.players[0].max_kredits = available;
+            napalm.state.players[0].kredits = available;
+            play(&mut napalm, "card_event_napalm_inv");
+            assert_eq!(napalm.state.players[0].kredits, remaining);
+            assert_eq!(napalm.card(41).unwrap().defense, hq);
+            assert_eq!(napalm.card(51).unwrap().zone, Zone::Discard);
+        }
     }
 
     fn native_card(ai: &Ai, id: i32, definition: &str, side: Side, zone: Zone) -> Card {

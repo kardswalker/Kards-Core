@@ -796,6 +796,9 @@ pub enum Effect {
         position: Option<Number>,
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         give_blitz: bool,
+        /// Call to Arms muster enters play with the client's separate entry method.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        muster: bool,
     },
     /// SpawnCardInDeckBySide: `count` copies go to the top of the deck (or the bottom, or a
     /// random position), then the deck is optionally shuffled.
@@ -944,6 +947,9 @@ pub fn validate_effects(effects: &[Effect], depth: usize, nodes: &mut usize) -> 
             Effect::RandomBranch {branches,..}=>{if branches.is_empty() || branches.len()>200 {return Err("Random branch count must be 1..200".into());}for branch in branches {validate_effects(branch,depth+1,nodes)?;}},
             Effect::SelectCard {effects,..} | Effect::SelectFromGroups {effects,..} => validate_effects(effects,depth+1,nodes)?,
             Effect::GrantAbility {bindings,..} => {for b in bindings {validate_effects(&b.effects,depth+1,nodes)?;}},
+            Effect::Create { zone: Zone::Hand, muster: true, .. } => {
+                return Err("Muster requires a board destination".into());
+            }
             Effect::Create {
                 zone: Zone::Hand,
                 give_blitz: true,
