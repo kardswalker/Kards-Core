@@ -14,6 +14,15 @@ pub fn catalog(defs: &BTreeMap<String, Definition>) -> Result<()> {
             return Err(format!("{}: Choose One requires one targeting rule per branch", d.id));
         }
         for q in d.choice_targets.iter().flatten() { v.query(q, 0)?; }
+        if let Some(rule) = &d.second_targeting {
+            if (d.targeting.is_none() && d.choice_targets.is_empty())
+                || d.choice_targets.iter().any(Option::is_none)
+                || rule.choices.iter().any(|i| *i < 0 || *i as usize >= d.choose_one_count) {
+                return Err(format!("{}: invalid second-target configuration", d.id));
+            }
+            v.query(&rule.query, 0)?;
+            if let Some(condition) = &rule.when { v.condition(condition, 0)?; }
+        }
         if let Some(requirement) = &d.play_requirement { v.condition(requirement, 0)?; }
         if d.combat
             .as_ref()
@@ -38,6 +47,7 @@ pub fn catalog(defs: &BTreeMap<String, Definition>) -> Result<()> {
         for aura in d.auras.iter().flatten() {
             v.target(&aura.target, false, 0)?;
             v.number(&aura.attack, true, 0)?;
+            if let Some(condition) = &aura.condition { v.condition(condition, 0)?; }
         }
     }
     Ok(())
@@ -140,13 +150,14 @@ impl Validator<'_> {
             Number::Constant(_) => Ok(()),
             Number::Expression(e) => match e {
                 Expression::CampaignStrategy | Expression::CampaignObjective =>Ok(()),
-                Expression::DestroyedCount {..} => Ok(()),
+                Expression::StartingHqDefense { side } if *side == RelativeSide::Any => Err("Starting HQ defense requires one side".into()),
+                Expression::StartingHqDefense { .. } | Expression::DestroyedCount {..} => Ok(()),
                 Expression::CampaignLevel | Expression::HasCampaignUpgrade {..} =>Ok(()),
                 Expression::ActiveSide {side}=>if *side==RelativeSide::Any {Err("Active-side expression requires one side".into())}else{Ok(())},
                 Expression::TotalSlotsLost {side} | Expression::HqDamageThisTurn {side} | Expression::OperationKredits {side} | Expression::PlayedCount {side,..} => if *side==RelativeSide::Any {Err("History expression requires one side".into())} else {Ok(())},
                 Expression::IsVeteran {target}=>self.target(target,false,depth+1),
                 Expression::CountermeasureActive {target}=>self.target(target,false,depth+1),
-                Expression::Count { query } | Expression::HighestAttack { query } => self.query(query, depth + 1),
+                Expression::Count { query } | Expression::DistinctDefinitions { query } | Expression::HighestAttack { query } => self.query(query, depth + 1),
                 Expression::Attack { .. } | Expression::BaseAttack { .. } | Expression::PrintedAttack { .. }
                 | Expression::Operation { .. }
                 | Expression::KreditCost { .. }
@@ -247,6 +258,18 @@ impl Validator<'_> {
         for e in es {
             self.step(depth)?;
             match e {
+                Effect::SwapControl { first, second } => {
+                    self.target(first, false, depth + 1)?;
+                    self.target(second, false, depth + 1)?;
+                }
+                Effect::MusterCopy { target, side } => {
+                    if *side == RelativeSide::Any { return Err("Muster requires one side".into()); }
+                    self.target(target, true, depth + 1)?;
+                }
+                Effect::SwapBoardPositions { target, first } => {
+                    self.target(target, true, depth + 1)?;
+                    if let Some(first) = first { self.target(first, false, depth + 1)?; }
+                }
                 Effect::GameplayRule {side,..}|Effect::EndMatch {winner:side}=>if *side==RelativeSide::Any{return Err("Gameplay rule/outcome needs one side".into());},
                 Effect::CampaignObjective {amount}=>self.number(amount,false,depth+1)?,
                 Effect::CampaignStar {id,status}=>if !(1..=100).contains(id)||status.is_some_and(|s|!(0..=3).contains(&s)){return Err("Invalid campaign star/status".into());},
@@ -333,7 +356,7 @@ impl Validator<'_> {
                     self.effects(effects, depth + 1)?;
                 },
                 Effect::CreateSelected {side,zone} => {if *side==RelativeSide::Any || !matches!(zone,Zone::Hand|Zone::Support|Zone::Front|Zone::Discard) {return Err("Invalid selected-card creation destination".into());}},
-                Effect::TriggerDestruction {target} | Effect::BorrowDestruction {target} | Effect::SwapBoardPositions {target} => self.target(target,true,depth+1)?,
+                Effect::TriggerDestruction {target} | Effect::BorrowDestruction {target} => self.target(target,true,depth+1)?,
                 Effect::ActivateCountermeasure {target} => self.target(target,true,depth+1)?,
                 Effect::TriggerCountermeasure {target,instigator,..}=>{self.target(target,true,depth+1)?;if let Some(t)=instigator{self.target(t,false,depth+1)?;}},
                 Effect::GrantAbility {target,key,bindings} => {
@@ -372,7 +395,7 @@ impl Validator<'_> {
                 }
                 Effect::DiscardTop { side:RelativeSide::Any,.. } => return Err("Discard-top requires one side".into()),
                 Effect::DiscardTop { count,.. } => self.number(count,false,depth+1)?,
-                Effect::ForceEndTurn => {},
+                Effect::ForceEndTurn | Effect::CancelCardEffect => {},
                 Effect::Reset { target } | Effect::HandToDeck { target, .. } => self.target(target,true,depth+1)?,
                 Effect::ShuffleDeck { side: RelativeSide::Any } => return Err("Shuffle requires one side".into()),
                 Effect::ShuffleDeck { .. } => {},
@@ -534,7 +557,7 @@ impl Validator<'_> {
                     self.target(target, true, depth + 1)?;
                     self.number(amount, false, depth + 1)?;
                 },
-                Effect::FightAs { dealer, target } => {
+                Effect::FightAs { dealer, target, .. } => {
                     self.target(dealer, false, depth + 1)?;
                     self.target(target, true, depth + 1)?;
                 },

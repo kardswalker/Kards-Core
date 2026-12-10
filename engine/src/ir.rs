@@ -75,6 +75,7 @@ pub enum Trigger {
     AfterOtherLeaveBoard,
     /// Before an attack's damage is applied: source = attacker, subject = defender.
     BeforeAttack,
+    BeforeFight,
     /// The source card took damage (OnReceiveDamage): source = victim, subject = dealer.
     Damaged,
     /// Another card is about to attack: source = subject = the attacker.
@@ -148,6 +149,10 @@ pub struct Aura {
     pub armor: i32,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub allow_hq_attack: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub condition: Option<Condition>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub protects_against_ground: bool,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -397,6 +402,7 @@ pub enum Target {
     Neighbors { target: Box<Target>, #[serde(default)] include_self: bool },
     Subject,
     Chosen,
+    SecondChosen,
     Bound,
     Created,
     CreatedAll,
@@ -450,6 +456,8 @@ pub enum Expression {
         query: Query,
     },
     HighestAttack { query: Query },
+    DistinctDefinitions { query: Query },
+    StartingHqDefense { side: RelativeSide },
     Attack {
         target: Box<Target>,
     },
@@ -622,6 +630,9 @@ pub enum Effect {
     MarkHandSeen { target: Target },
     MakeVeteran {target:Target},
     SpawnVeteranBeside,
+    SwapControl { first: Target, second: Target },
+    MusterCopy { target: Target, side: RelativeSide },
+    CancelCardEffect,
     TakeControl { target: Target, #[serde(default)] temporary: bool },
     ReleaseControl { #[serde(default)] to_hand: bool },
     DrawCards {target:Target,#[serde(default)] seen:bool},
@@ -702,6 +713,8 @@ pub enum Effect {
     /// source card that is itself tagged "reserved"; cards tagged "only_spawnable" are never picked.
     CreateRandom {
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        muster: bool,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         give_blitz: bool,
         side: RelativeSide,
         zone: Zone,
@@ -754,7 +767,7 @@ pub enum Effect {
     },
     /// Both units calculate damage before either unit takes its hit. A fight does not spend an attack.
     Fight { target: Target },
-    FightAs { dealer: Target, target: Target },
+    FightAs { dealer: Target, target: Target, #[serde(default, skip_serializing_if = "std::ops::Not::not")] allow_friendly: bool },
     FightRandomInSequence { dealer: Target, query: Query },
     StealToDeck { target: Target },
     Heal {
@@ -896,7 +909,7 @@ pub enum Effect {
     DeployRandomHandPinned,
     DeployHighestHandUnits,
     RearrangeEnemyBoard,
-    SwapBoardPositions { target: Target },
+    SwapBoardPositions { target: Target, #[serde(default, skip_serializing_if = "Option::is_none")] first: Option<Target> },
     Unpin {
         target: Target,
     },

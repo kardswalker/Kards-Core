@@ -604,9 +604,9 @@ impl Mirror {
                         return Err("action side mismatch".into());
                     }
                     pending = true;
-                    Command { side, kind: ActionKind::EndTurn, card_id: 0, target_id: 0 }
+                    Command { second_target_id: 0, side, kind: ActionKind::EndTurn, card_id: 0, target_id: 0 }
                 }
-                "HT" => Command { side, kind: ActionKind::HandTarget, card_id: int("0")?, target_id: int("1")? },
+                "HT" => Command { second_target_id: 0, side, kind: ActionKind::HandTarget, card_id: int("0")?, target_id: int("1")? },
                 "CS" => {
                     use headless_core::selection::Candidate;
                     let source = int("0")?;
@@ -646,7 +646,7 @@ impl Mirror {
                         let index = matches.next()?;
                         matches.next().is_none().then_some(index)
                     }).ok_or("unavailable selection candidate")?;
-                    Command { side, kind: ActionKind::Select, card_id: source, target_id: index as i32 }
+                    Command { second_target_id: 0, side, kind: ActionKind::Select, card_id: source, target_id: index as i32 }
                 }
                 "PC" | "ML" | "AC" => {
                     let moving = int("0")?;
@@ -663,7 +663,7 @@ impl Mirror {
                         if !ai.matches_code(&tcard.definition, &tcode) {
                             return Err("target code/id mismatch".into());
                         }
-                        Command { side, kind: ActionKind::Attack, card_id: moving, target_id: target }
+                        Command { second_target_id: 0, side, kind: ActionKind::Attack, card_id: moving, target_id: target }
                     } else {
                         let number = int("1")?;
                         let def = ai.core.def(&card)?;
@@ -701,7 +701,13 @@ impl Mirror {
                                 return Err("invalid deployment target".into());
                             }
                         }
+                        let second_target_id = if kind == "PC" && data.contains_key("5") {
+                            let id = int("5")?;
+                            if id <= 0 { return Err("invalid second deployment target".into()); }
+                            id
+                        } else { 0 };
                         Command {
+                            second_target_id,
                             side,
                             kind: if kind == "PC" { ActionKind::Deploy } else { ActionKind::Move },
                             card_id: moving,
@@ -754,6 +760,9 @@ impl Mirror {
                 data.insert("2".into(), s(cmd.target_id));
                 data.insert("3".into(), s(choice));
                 data.insert("4".into(), Value::String(self.code(ai, card.id)?.into()));
+                if cmd.second_target_id > 0 {
+                    data.insert("5".into(), s(cmd.second_target_id));
+                }
                 "PC"
             }
             ActionKind::Move => {
@@ -1067,7 +1076,7 @@ mod headless_training_tests {
         assert_eq!(ai.core.defs["card_event_form_battle_line"].cost, 3);
         assert_eq!(ai.core.defs["card_unit_a5m4_claude"].attack, 1);
         assert!(ai.core.defs["card_unit_m24_chaffee"].blitz);
-        assert!(!ai.knows("card_event_code_talkers"));
+        assert!(ai.knows("card_event_code_talkers"));
 
         let play = |mirror: &mut Mirror, definition: &str| {
             let code = ai.core.defs[definition].native_code.as_deref().unwrap();
@@ -1102,6 +1111,89 @@ mod headless_training_tests {
             assert_eq!(napalm.state.players[0].kredits, remaining);
             assert_eq!(napalm.card(41).unwrap().defense, hq);
             assert_eq!(napalm.card(51).unwrap().zone, Zone::Discard);
+        }
+    }
+
+    #[test]
+    #[ignore = "requires locally exported Call to Arms client tables"]
+    fn call_to_arms_target_pairs_and_branch_resolution() {
+        let ai = Ai::load_training(&ClientData::new("local-data/call-to-arms")).unwrap();
+        let spec: Pack = serde_json::from_str(include_str!("../engine/data/training-call-to-arms.json")).unwrap();
+        assert_eq!(spec.cards.len(), 102);
+        assert!(spec.cards.iter().all(|card| ai.knows(&card.id)));
+
+        let friendly = |id| native_card(&ai, id, "card_unit_light_infantry", Side::Left, Zone::Support);
+        let enemy = |id| native_card(&ai, id, "card_unit_light_infantry", Side::Right, Zone::Support);
+        let make_game = |name: &str| game(&ai, vec![
+            native_card(&ai, 10, name, Side::Left, Zone::Hand),
+            friendly(11), friendly(12), friendly(13), enemy(51), enemy(52),
+        ]);
+        let act = |mirror: &Mirror, name: &str, first: i32, second: i32, branch: i32| {
+            let code = ai.core.defs[name].native_code.as_deref().unwrap();
+            let mut data = json!({"0":10,"1":1,"2":first,"3":branch,"4":code});
+            if second > 0 { data["5"] = json!(second.to_string()); }
+            wire(&ai, mirror, "PC", data)
+        };
+
+        let name = "card_event_planned_offensive_sov";
+        let mut m = make_game(name);
+        for (first, second) in [(11, 0), (11, 11), (11, 51), (41, 12)] {
+            assert!(m.accept(&ai, &act(&m, name, first, second, 0)).is_err());
+        }
+        assert!(ai.core.legal(&m.state).unwrap().iter().any(|c|
+            c.card_id == 10 && c.target_id == 11 && c.second_target_id == 12));
+        let (kind, data, _) = m.plan(&ai).unwrap().unwrap();
+        assert_eq!(kind, "PC");
+        assert_ne!(data["2"], data["5"]);
+        assert!(data.contains_key("5"));
+        m.accept(&ai, &act(&m, name, 11, 12, 0)).unwrap();
+        assert_eq!([11, 12, 13, 51].map(|id| m.card(id).unwrap().attack), [3, 3, 2, 1]);
+
+        let name = "card_event_strike_at_the_rear";
+        let mut m = make_game(name);
+        assert!(m.accept(&ai, &act(&m, name, 51, 52, 0)).is_err());
+        assert!(m.accept(&ai, &act(&m, name, 51, 0, 1)).is_err());
+        m.accept(&ai, &act(&m, name, 51, 52, 1)).unwrap();
+        assert!([51, 52].iter().all(|id| m.card(*id).unwrap().zone == Zone::Discard));
+
+        let name = "card_event_code_talkers";
+        let mut m = make_game(name);
+        m.state.players[0].kredits = 8;
+        m.accept(&ai, &act(&m, name, 11, 51, 0)).unwrap();
+        assert_eq!((m.card(11).unwrap().side, m.card(51).unwrap().side), (Side::Right, Side::Left));
+    }
+
+    #[test]
+    #[ignore = "requires locally exported Call to Arms client tables"]
+    fn call_to_arms_fight_and_order_reactions() {
+        let ai = Ai::load_training(&ClientData::new("local-data/call-to-arms")).unwrap();
+        let mut m = game(&ai, vec![
+            native_card(&ai, 10, "card_event_brandenburgers", Side::Left, Zone::Hand),
+            native_card(&ai, 11, "card_unit_580_infantry_regiment", Side::Left, Zone::Support),
+            native_card(&ai, 12, "card_unit_light_infantry", Side::Left, Zone::Support),
+            native_card(&ai, 51, "card_unit_light_infantry", Side::Right, Zone::Support),
+        ]);
+        let action = wire(&ai, &m, "PC", json!({"0":10,"1":1,"2":12,"3":0,
+            "4":ai.core.defs["card_event_brandenburgers"].native_code,"5":"51"}));
+        m.accept(&ai, &action).unwrap();
+        assert_eq!(m.card(12).unwrap().attack, 3);
+        assert_eq!(m.card(12).unwrap().defense, 2);
+        assert_eq!(m.card(51).unwrap().zone, Zone::Discard);
+
+        let order = "card_event_abcd_encirclement";
+        let mut m = game(&ai, vec![
+            native_card(&ai, 11, "card_unit_the_steelbacks", Side::Left, Zone::Support),
+            native_card(&ai, 50, order, Side::Right, Zone::Hand),
+            native_card(&ai, 51, order, Side::Right, Zone::Hand),
+            native_card(&ai, 52, "card_unit_light_infantry", Side::Right, Zone::Deck),
+        ]);
+        m.state.active = Side::Right;
+        for (id, hq, deck_zone) in [(50, 20, Zone::Deck), (51, 17, Zone::Hand)] {
+            let action = wire(&ai, &m, "PC", json!({"0":id,"1":1,"2":0,"3":0,
+                "4":ai.core.defs[order].native_code}));
+            m.accept(&ai, &action).unwrap();
+            assert_eq!(m.card(41).unwrap().defense, hq);
+            assert_eq!(m.card(52).unwrap().zone, deck_zone);
         }
     }
 
@@ -5351,7 +5443,7 @@ mod headless_training_tests {
         let partner = m.card(11).unwrap();
         assert_eq!((partner.attack, partner.defense), (before.0 + 1, before.1 + 2));
         m.state.active = Side::Right;
-        let action = Command { side: Side::Right, kind: ActionKind::Deploy, card_id: 50, target_id: 11 };
+        let action = Command { second_target_id: 0, side: Side::Right, kind: ActionKind::Deploy, card_id: 50, target_id: 11 };
         let printed = ai.core.defs["card_event_cross_of_lorraine"].cost;
         m.state.players[1].kredits = printed + 1;
         assert!(!ai.core.legal(&m.state).unwrap().contains(&action));

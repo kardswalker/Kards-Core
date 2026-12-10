@@ -402,6 +402,11 @@ pub fn play_cost(core: &Core, s: &State, c: &Card) -> i32 {
     if let Some(rules) = d.combat.as_ref().filter(|_| matches!(c.zone, Zone::Hand | Zone::Deck)) {
         let starter = s.battle.as_ref().and_then(|battle| battle.starting_side)
             .unwrap_or(if s.turn % 2 == 1 { s.active } else { s.active.other() });
+        if rules.discount_with_hq_lead > 0 {
+            let hq_defense = |side| s.cards.iter().find(|card| card.side == side && card.board()
+                && core.defs[&card.definition].kind == Kind::Hq).map_or(0, |card| card.defense);
+            if hq_defense(c.side) > hq_defense(c.side.other()) { discount += rules.discount_with_hq_lead; }
+        }
         if rules.starter_side_surcharge && c.side == starter { discount -= 1; }
         if rules.discount_by_operation_kredits {
             discount += s.battle.as_ref().map_or(0, |battle| battle.history.operation_kredits(s.turn, c.side));
@@ -648,6 +653,9 @@ pub fn can_attack(core: &Core, s: &State, c: &Card, target: &Card) -> bool {
     if core.defs[&target.definition].kind == Kind::Hq
         && cannot_attack_hq(core,c)
     {
+        return false;
+    }
+    if c_is_ground(kind) && target.script.as_ref().is_some_and(|m| m.aura_protected_from_ground) {
         return false;
     }
     if c_is_ground(kind)

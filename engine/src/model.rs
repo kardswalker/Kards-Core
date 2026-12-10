@@ -82,6 +82,8 @@ pub struct Definition {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub choice_targets: Vec<Option<crate::ir::Query>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second_targeting: Option<SecondTargeting>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub play_requirement: Option<crate::ir::Condition>,
     #[serde(default,skip_serializing_if="Vec::is_empty")]
     pub suppression_exceptions:Vec<crate::ir::Trigger>,
@@ -93,6 +95,19 @@ pub struct Definition {
     /// Static gameplay tags (`subtype.navy`, `ability.forecast`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
+}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SecondTargeting {
+    pub query: crate::ir::Query,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub choices: Vec<i32>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub same_controller: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub swap_control: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub when: Option<crate::ir::Condition>,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -312,6 +327,12 @@ pub struct Combat {
     pub discard_to_support_from_enemy: bool,
     #[serde(default,skip_serializing_if="Option::is_none")]
     pub damage_factor:Option<crate::ir::Number>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub damage_uses_defense: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub caps_unit_damage_at_printed_attack: bool,
+    #[serde(default, skip_serializing_if = "crate::model::zero")]
+    pub discount_with_hq_lead: i32,
     /// 对坦克造成的伤害倍数（原版 OnCardDealDamage_ModifyDamageDealt：目标是坦克时伤害 ×N）。0 = 无。
     #[serde(default,skip_serializing_if="zero")]
     pub tank_factor:i32,
@@ -496,6 +517,8 @@ pub struct CardScript {
     pub aura_attack: i32,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub aura_blitz: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub aura_protected_from_ground: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub aura_guard: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
@@ -685,6 +708,8 @@ pub struct State {
 #[serde(deny_unknown_fields)]
 pub struct Battle {
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub starting_hq_defense: Option<[i32; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub starting_side: Option<Side>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub main_factions: Option<[String; 2]>,
@@ -816,6 +841,8 @@ pub struct Command {
     pub card_id: i32,
     #[serde(default)]
     pub target_id: i32,
+    #[serde(default, skip_serializing_if = "crate::model::zero")]
+    pub second_target_id: i32,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -866,6 +893,8 @@ pub struct EffectContext {
     pub dying:Vec<i32>,
     pub subject: Option<i32>,
     pub chosen: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second_chosen: Option<i32>,
     pub bound: Option<i32>,
     pub created: Option<i32>,
     pub created_all: Vec<i32>,

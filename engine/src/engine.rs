@@ -116,6 +116,8 @@ impl Core {
     /// 攻击伤害：`victim` 为战斗对手（用于「对坦克 ×N」）；非战斗伤害传 None。
     pub(crate) fn damage_amount_vs(&self,state:&State,dealer:&Card,amount:i32,victim:&Card,
         attack_or_fight:bool, from_attack: bool)->Result<i32> {
+        let amount = if attack_or_fight && !dealer.suppressed() && self.def(dealer)?.combat.as_ref()
+            .is_some_and(|rules| rules.damage_uses_defense) { dealer.defense } else { amount };
         let amount=self.damage_amount(state,dealer,amount)?;
         let tank_factor=(!dealer.suppressed()).then(||self.defs[&dealer.definition].combat.as_ref().map(|m|m.tank_factor)).flatten().unwrap_or(0);
         let victim_kind = self.def(victim)?.kind;
@@ -479,7 +481,7 @@ impl Core {
                 && (selection.effects.iter().any(|effect| matches!(effect, Effect::ResolveDeckPeek { .. }))
                     || (prompt.is_effect && is_forecast_card(&s.cards[index(s, prompt.source)?].definition)));
             if !can_move {
-                return Ok((0..prompt.candidates.len()).map(|index|Command{side:prompt.owner,kind:ActionKind::Select,card_id:prompt.source,target_id:index as i32}).collect());
+                return Ok((0..prompt.candidates.len()).map(|index|Command{ second_target_id: 0,side:prompt.owner,kind:ActionKind::Select,card_id:prompt.source,target_id:index as i32}).collect());
             }
         }
         if let Some(p) = s.battle.as_ref().and_then(|b| b.pending_hand.as_ref()) {
@@ -490,7 +492,7 @@ impl Core {
             picks.sort();
             return Ok(picks
                 .into_iter()
-                .map(|id| Command {
+                .map(|id| Command { second_target_id: 0,
                     side,
                     kind: ActionKind::HandTarget,
                     card_id: p.source,
@@ -500,7 +502,7 @@ impl Core {
         }
         let money = s.players[side.index()].kredits;
         if s.battle.as_ref().is_some_and(|b|b.force_end_turn) {
-            return Ok(vec![Command { side, kind: ActionKind::EndTurn, card_id:0, target_id:0 }]);
+            return Ok(vec![Command { second_target_id: 0, side, kind: ActionKind::EndTurn, card_id:0, target_id:0 }]);
         }
         let mut result = vec![];
         let mut cards = s
@@ -530,10 +532,21 @@ impl Core {
                         .count()
                         < 5
                 {
-                    if !d.choice_targets.is_empty() {
+                    if d.second_targeting.is_some() {
+                        let mut targets = BTreeSet::new();
+                        for choice in 0..d.choose_one_count.max(1) as i32 {
+                            targets.extend(self.deployment_pairs(s, c, d, choice)?);
+                        }
+                        for (target_id, second_target_id) in targets {
+                            if self.action_cost(s, c, ActionKind::Deploy, target_id) <= money {
+                                result.push(Command { side, kind: ActionKind::Deploy,
+                                    card_id: c.id, target_id, second_target_id });
+                            }
+                        }
+                    } else if !d.choice_targets.is_empty() {
                         for target_id in self.deployment_choice_targets(s, c, d)?.into_iter().flatten().collect::<BTreeSet<_>>() {
                             if self.action_cost(s, c, ActionKind::Deploy, target_id) > money { continue; }
-                            result.push(Command { side, kind: ActionKind::Deploy, card_id: c.id, target_id });
+                            result.push(Command { second_target_id: 0, side, kind: ActionKind::Deploy, card_id: c.id, target_id });
                         }
                     } else if let Some(q) = &d.targeting {
                         let context = Context::source(c.id);
@@ -547,7 +560,7 @@ impl Core {
                             }));
                         }
                         if targets.is_empty() && (d.targeting_optional || (d.kind != Kind::Order && d.has_deployment)) {
-                            result.push(Command {
+                            result.push(Command { second_target_id: 0,
                                 side,
                                 kind: ActionKind::Deploy,
                                 card_id: c.id,
@@ -556,7 +569,7 @@ impl Core {
                         }
                         for target in targets {
                             if self.action_cost(s, c, ActionKind::Deploy, target) > money { continue; }
-                            result.push(Command {
+                            result.push(Command { second_target_id: 0,
                                 side,
                                 kind: ActionKind::Deploy,
                                 card_id: c.id,
@@ -564,7 +577,7 @@ impl Core {
                             });
                         }
                     } else {
-                        result.push(Command {
+                        result.push(Command { second_target_id: 0,
                             side,
                             kind: ActionKind::Deploy,
                             card_id: c.id,
@@ -593,14 +606,15 @@ impl Core {
                     .iter()
                     .any(|t| t.zone == Zone::Front && t.side != side)
             {
-                result.push(Command {
+                result.push(Command { second_target_id: 0,
                     side,
                     kind: ActionKind::Move,
                     card_id: c.id,
                     target_id: 0,
                 });
             }
-            if c.attacks <= 0 || d.combat.as_ref().is_some_and(|m| m.cannot_attack && advanced::restrictions_active(c, m)) {
+            if c.attacks <= 0 || (!c.suppressed() && c.script.as_ref()
+                .is_some_and(|m| m.abilities.iter().any(|a| a.key == "cantAttack"))) || d.combat.as_ref().is_some_and(|m| m.cannot_attack && advanced::restrictions_active(c, m)) {
                 continue;
             }
             let mut targets = s
@@ -612,7 +626,7 @@ impl Core {
             for t in targets {
                 if advanced::can_attack(self, s, c, t)
                     && self.action_cost(s, c, ActionKind::Attack, t.id) <= money {
-                    result.push(Command {
+                    result.push(Command { second_target_id: 0,
                         side,
                         kind: ActionKind::Attack,
                         card_id: c.id,
@@ -621,7 +635,7 @@ impl Core {
                 }
             }
         }
-        result.push(Command {
+        result.push(Command { second_target_id: 0,
             side,
             kind: ActionKind::EndTurn,
             card_id: 0,
@@ -671,6 +685,10 @@ impl Core {
         if (count == 0 && !matches!(choice, -1 | 0)) || (count > 0 && (choice < 0 || choice as usize >= count)) {
             return Err("Invalid Choose One index".into());
         }
+        if def.second_targeting.is_some() && !self.deployment_pairs(before, card, def, choice.max(0))?
+            .contains(&(command.target_id, command.second_target_id)) {
+            return Err("Illegal deployment target pair".into());
+        }
         if count == 0 {
             return self.apply_impl(before, command, revision, defer, insertion);
         }
@@ -695,10 +713,72 @@ impl Core {
         }).collect()
     }
 
+    fn can_swap_control(&self, state: &State, first: &Card, second: &Card) -> bool {
+        if first.side == second.side || !first.board() || !second.board() { return false; }
+        let count = |side| state.cards.iter().filter(|c| c.side == side && c.zone == Zone::Support).count();
+        let (left, right) = (count(first.side), count(second.side));
+        if first.zone == Zone::Front { left < 5 }
+        else if second.zone == Zone::Front { right < 5 }
+        else { left < 5 || right < 5 }
+    }
+
+    fn deployment_pairs(&self, state: &State, card: &Card, def: &Definition, choice: i32) -> Result<Vec<(i32, i32)>> {
+        let rule = def.second_targeting.as_ref().ok_or("missing second-target rule")?;
+        let mut context = Context::source(card.id);
+        let primary = if def.choice_targets.is_empty() {
+            def.targeting.as_ref().ok_or("missing first-target rule")?
+        } else {
+            def.choice_targets[choice as usize].as_ref().ok_or("missing first-target branch")?
+        };
+        let targetable = |id: i32| {
+            index(state, id).is_ok_and(|i| {
+                let target = &state.cards[i];
+                (target.side == card.side || !advanced::unrevealed_covert(self, target))
+                    && (def.kind != Kind::Order || target.side == card.side || !target.board() || target.suppressed()
+                        || !self.defs[&target.definition].combat.as_ref().is_some_and(|c| c.enemy_order_untargetable))
+            })
+        };
+        let mut pairs = Vec::new();
+        let enabled = (rule.choices.is_empty() || rule.choices.contains(&choice)) &&
+            match &rule.when {
+                Some(condition) => Transaction::new(self, &mut state.clone()).condition(condition, &context, 0)?,
+                None => true,
+            };
+        for first in select(self, state, primary, &context)?.into_iter().filter(|id| targetable(*id)) {
+            if !enabled {
+                pairs.push((first, 0));
+                continue;
+            }
+            context.chosen = Some(first);
+            let owner = state.cards[index(state, first)?].side;
+            for second in select(self, state, &rule.query, &context)? {
+                if second != first && targetable(second)
+                    && (!rule.same_controller || state.cards[index(state, second)?].side == owner)
+                    && (!rule.swap_control || self.can_swap_control(state,
+                        &state.cards[index(state, first)?], &state.cards[index(state, second)?])) {
+                    pairs.push((first, second));
+                }
+            }
+        }
+        if pairs.is_empty() && (def.targeting_optional || (def.kind != Kind::Order && def.has_deployment)) {
+            pairs.push((0, 0));
+        }
+        Ok(pairs)
+    }
+
     pub(crate) fn choices_for(&self, state: &State, command: &Command) -> Result<Vec<i32>> {
         if command.kind != ActionKind::Deploy { return Ok(vec![0]); }
         let card = &state.cards[index(state, command.card_id)?];
         let def = self.def(card)?;
+        if def.second_targeting.is_some() {
+            let mut choices = Vec::new();
+            for choice in 0..def.choose_one_count.max(1) as i32 {
+                if self.deployment_pairs(state, card, def, choice)?.contains(&(command.target_id, command.second_target_id)) {
+                    choices.push(choice);
+                }
+            }
+            return Ok(choices);
+        }
         if def.choice_targets.is_empty() {
             return Ok((0..def.choose_one_count.max(1) as i32).collect());
         }
@@ -768,6 +848,7 @@ impl Core {
             dying:vec![],
                 subject: None,
                 chosen: pending.chosen,
+                second_chosen: None,
                 bound: None,
                 created: None,
                 created_all: vec![],
@@ -922,7 +1003,7 @@ impl Core {
                                 }
                             }
                             self.event(&mut s, Event::local(Trigger::Deploy, command.card_id,
-                                Some(command.card_id), Some(command.target_id), 0))?;
+                                Some(command.card_id), Some(command.target_id), 0).with_second_target(command.second_target_id))?;
                         }
                     }
                     self.play_reactions(&mut s, command.card_id, callbacks)?;
@@ -1296,6 +1377,13 @@ impl Core {
 
     fn start(&self, s: &mut State, draw: bool) -> Result<()> {
         self.initialize_auto_play_queue(s);
+        if self.defs.contains_key("card_unit_asahikawa_regiment") {
+            let mut defenses = [0, 0];
+            for card in s.cards.iter().filter(|card| self.defs[&card.definition].kind == Kind::Hq && card.board()) {
+                defenses[card.side.index()] = card.defense;
+            }
+            if let Some(battle) = s.battle.as_mut() { battle.starting_hq_defense = Some(defenses); }
+        }
         if let Some(b) = s.battle.as_mut() {
             b.history.begin_turn(s.turn);
             if b.spawn_turn != s.turn {b.spawn_turn = s.turn;b.spawn_count = 0;}
@@ -1471,6 +1559,7 @@ impl Core {
                 || m.pincer_ambush || m.aura_blitz || m.aura_guard || m.abilities.iter().any(|ability| ability.key == "support_column"))) {
             return Ok(());
         }
+        let mut ground_protection = BTreeSet::new();
         let mut grants = undamaged_attack;
         let mut aura_attack_givers = BTreeMap::<i32, BTreeMap<i32, i32>>::new();
         let mut blitz = BTreeSet::new();
@@ -1556,6 +1645,9 @@ impl Core {
             let source_attack = source.attack;
             let ctx = Context::source(id);
             for aura in auras {
+                if let Some(condition) = &aura.condition {
+                    if !tx.condition(condition, &ctx, 0)? { continue; }
+                }
                 if (aura.veteran_only && !veteran)
                     || aura.source_min_attack.is_some_and(|minimum| source_attack < minimum) { continue; }
                 if aura.source_in_front && tx.state.cards[index(tx.state, id)?].zone != Zone::Front {
@@ -1567,11 +1659,12 @@ impl Core {
                         Some(amount) => amount,
                         None => tx.number(&aura.attack, &Context { bound: Some(target), ..ctx.clone() }, 0)?,
                     };
-                    if !(0..=100000).contains(&amount) { return Err("Invalid aura amount".into()); }
+                    if !(-100000..=100000).contains(&amount) { return Err("Invalid aura amount".into()); }
                     *grants.entry(target).or_default() += amount;
                     if aura.triggers_attack_gain && amount > 0 {
                         *aura_attack_givers.entry(target).or_default().entry(id).or_default() += amount;
                     }
+                    if aura.protects_against_ground { ground_protection.insert(target); }
                     if aura.blitz { blitz.insert(target); }
                     if aura.mobile { mobile.insert(target); }
                     *operation.entry(target).or_default() += aura.operation;
@@ -1599,6 +1692,10 @@ impl Core {
                     }
                 }
                 *previous = givers;
+            }
+            let protected = ground_protection.contains(&c.id);
+            if protected || c.script.as_ref().is_some_and(|m| m.aura_protected_from_ground) {
+                c.script.get_or_insert_with(CardScript::default).aura_protected_from_ground = protected;
             }
             let aura_guard = guard.contains(&c.id);
             if aura_guard || c.script.as_ref().is_some_and(|script| script.aura_guard) {
@@ -1917,6 +2014,7 @@ struct Event {
     source: i32,
     subject: Option<i32>,
     chosen: Option<i32>,
+    second_chosen: Option<i32>,
     amount: i32,
     side: Option<Side>,
     dying: Vec<i32>,
@@ -1933,6 +2031,10 @@ struct Event {
     counter_damage:bool,
 }
 impl Event {
+    fn with_second_target(mut self, id: i32) -> Self {
+        self.second_chosen = (id > 0).then_some(id);
+        self
+    }
     fn damage(mut self,counter:bool)->Self {self.combat_damage=true;self.counter_damage=counter;self}
     fn method(mut self,value:i32)->Self {self.method=value;self}
     fn movement(mut self,old:i32,new:i32,reason:i32)->Self {self.old_location=old;self.new_location=new;self.move_reason=reason;self}
@@ -1943,6 +2045,7 @@ impl Event {
             source: 0,
             subject: None,
             chosen: None,
+            second_chosen: None,
             amount: 0,
             side: Some(side),
             dying: vec![],
@@ -1965,6 +2068,7 @@ impl Event {
             source,
             subject,
             chosen,
+            second_chosen: None,
             amount,
             side: None,
             dying: vec![],
@@ -1989,6 +2093,7 @@ impl Context {
             dying:vec![],
             subject: None,
             chosen: None,
+            second_chosen: None,
             bound: None,
             created: None,
             created_all: vec![],
@@ -2348,6 +2453,23 @@ fn read_number(core: &Core, state: &State, n: &Number, ctx: &Context, depth: usi
                 })
             },
             Expression::Count { query } => Ok(select(core, state, query, ctx)?.len() as i32),
+            Expression::DistinctDefinitions { query } => {
+                let ids = select(core, state, query, ctx)?;
+                let names: BTreeSet<_> = state.cards.iter().filter(|card| ids.contains(&card.id))
+                    .map(|card| card.definition.as_str()).collect();
+                Ok(names.len() as i32)
+            }
+            Expression::StartingHqDefense { side } => {
+                let side = match side {
+                    RelativeSide::Friendly => state.cards[index(state, ctx.source)?].side,
+                    RelativeSide::Enemy => state.cards[index(state, ctx.source)?].side.other(),
+                    RelativeSide::Any => return Err("Starting HQ defense requires one side".into()),
+                };
+                Ok(state.battle.as_ref().and_then(|battle| battle.starting_hq_defense)
+                    .map_or_else(|| state.cards.iter().find(|c| c.side == side && c.board() &&
+                        core.defs[&c.definition].kind == Kind::Hq).map_or(0, |c| c.defense),
+                        |defenses| defenses[side.index()]))
+            }
             Expression::HighestAttack { query } => Ok(select(core, state, query, ctx)?.into_iter()
                 .map(|id| state.cards[index(state, id).unwrap()].attack).max().unwrap_or(0)),
             Expression::EventAmount => Ok(ctx.amount),
@@ -2415,6 +2537,7 @@ fn read_number(core: &Core, state: &State, n: &Number, ctx: &Context, depth: usi
                     Target::Neighbors { .. } => return Err("Neighbors cannot be used as a single stat target".into()),
                     Target::Subject => ctx.subject.into_iter().collect(),
                     Target::Chosen => ctx.chosen.into_iter().collect(),
+                    Target::SecondChosen => ctx.second_chosen.into_iter().collect(),
                     Target::Bound => ctx.bound.into_iter().collect(),
                     Target::Created => ctx.created.into_iter().collect(),
                     Target::CreatedAll => ctx.created_all.clone(),
@@ -2841,7 +2964,7 @@ impl<'a> Transaction<'a> {
                         Trigger::OtherRevealed | Trigger::OtherForecasted | Trigger::OtherBecomingVeteran | Trigger::OtherFullyRepaired => c.id != event.subject.unwrap_or(0),
                         Trigger::BeforeRepair | Trigger::BeforeOtherGainDefense | Trigger::OtherGainedDefense | Trigger::OtherUnpinned | Trigger::OtherPinned => true,
                         Trigger::OtherEnterPlay if event.method!=1 => c.id!=event.subject.unwrap_or(0),
-                        Trigger::StartGame | Trigger::EndGame => true,
+                        Trigger::StartGame | Trigger::EndGame | Trigger::BeforeFight => true,
                         Trigger::Damage | Trigger::MoveToFrontline => true,
                         Trigger::OtherConverted=>true,
                         Trigger::OtherRetreat => true,
@@ -2987,6 +3110,7 @@ impl<'a> Transaction<'a> {
                             dying:event.dying.clone(),
                             subject: event.subject,
                             chosen: event.chosen.filter(|v| *v > 0),
+                            second_chosen: event.second_chosen,
                             bound: None,
                             created: None,
                             created_all: vec![],
@@ -3061,6 +3185,7 @@ impl<'a> Transaction<'a> {
             },
             Target::Subject => Ok(ctx.subject.into_iter().collect()),
             Target::Chosen => Ok(ctx.chosen.into_iter().collect()),
+            Target::SecondChosen => Ok(ctx.second_chosen.into_iter().collect()),
             Target::Bound => Ok(ctx.bound.into_iter().collect()),
             Target::Created => Ok(ctx.created.into_iter().collect()),
             Target::CreatedAll => Ok(ctx.created_all.clone()),
@@ -3347,15 +3472,20 @@ impl<'a> Transaction<'a> {
     fn leave_board(&mut self, dead: Vec<i32>, killer: i32, destroyed: bool) -> Result<()> {
         self.leave_board_mapped(dead,killer,destroyed,&BTreeMap::new())
     }
-    fn fight(&mut self, first: i32, second: i32) -> Result<()> {
+    fn fight(&mut self, first: i32, second: i32, allow_friendly: bool) -> Result<()> {
         let a = &self.state.cards[index(self.state, first)?];
         let b = &self.state.cards[index(self.state, second)?];
-        if a.id == b.id || a.side == b.side || !a.board() || !b.board()
+        if a.id == b.id || (!allow_friendly && a.side == b.side) || !a.board() || !b.board()
             || a.defense <= 0 || b.defense <= 0
             || [a, b].iter().any(|card| self.core.defs[&card.definition].kind == Kind::Hq)
         {
             return Ok(());
         }
+        self.events.push_back(Event::local(Trigger::BeforeFight, first, Some(first), Some(second), 0));
+        self.reactions()?;
+        let a = &self.state.cards[index(self.state, first)?];
+        let b = &self.state.cards[index(self.state, second)?];
+        if !a.board() || !b.board() || a.defense <= 0 || b.defense <= 0 { return Ok(()); }
         let damage = |dealer: &Card, victim: &Card| {
             if advanced::immune(self.core, self.state, victim) {
                 Ok(0)
@@ -3375,7 +3505,11 @@ impl<'a> Transaction<'a> {
             self.events.push_back(Event::local(Trigger::Damage, dealer, Some(victim), None, amount));
             self.events.push_back(Event::local(Trigger::Damaged, victim, Some(dealer), None, amount));
             self.reactions()?;
-            self.deaths(dealer)?;
+            if self.state.cards[index].defense <= 0 {
+                self.deaths_mapped(dealer, &BTreeMap::from([(victim, dealer)]), &[victim])?;
+            } else {
+                self.deaths(dealer)?;
+            }
         }
         Ok(())
     }
@@ -3405,6 +3539,13 @@ impl<'a> Transaction<'a> {
 
     fn adjust_incoming_damage(&mut self, dealer: i32, victim: i32, mut amount: i32) -> Result<i32> {
         if amount <= 0 { return Ok(amount); }
+        let dealer_card = &self.state.cards[index(self.state, dealer)?];
+        if !matches!(self.core.def(dealer_card)?.kind, Kind::Hq | Kind::Order)
+            && self.state.cards.iter().any(|card| card.board() && card.defense > 0 && !card.suppressed()
+                && self.core.defs[&card.definition].combat.as_ref()
+                    .is_some_and(|rules| rules.caps_unit_damage_at_printed_attack)) {
+            amount = amount.min(self.core.def(dealer_card)?.attack);
+        }
         let target = &self.state.cards[index(self.state, victim)?];
         let side = target.side;
         let headquarters = self.core.defs[&target.definition].kind == Kind::Hq;
@@ -4562,6 +4703,35 @@ impl<'a> Transaction<'a> {
                         for kind in [Trigger::OtherBecomingVeteran,Trigger::AbilitiesChanged,Trigger::BecomingVeteran] {self.events.push_back(Event::local(kind,id,Some(id),Some(ctx.source),0));self.reactions()?;}
                     }
                 },
+                Effect::SwapControl { first, second } => {
+                    let (Some(a), Some(b)) = (self.targets(first, ctx, false)?.first().copied(),
+                        self.targets(second, ctx, false)?.first().copied()) else { continue; };
+                    let (left, right) = (&self.state.cards[index(self.state, a)?],
+                        &self.state.cards[index(self.state, b)?]);
+                    if !self.core.can_swap_control(self.state, left, right) { continue; }
+                    let (left_side, right_side) = (left.side, right.side);
+                    let first_on_front = left.zone == Zone::Front;
+                    if !first_on_front && self.support_count(right_side) < 5 {
+                        self.change_unit_control(a, ctx.source, right_side, Zone::Support, false)?;
+                        self.change_unit_control(b, ctx.source, left_side, Zone::Support, false)?;
+                    } else {
+                        self.change_unit_control(b, ctx.source, left_side, Zone::Support, false)?;
+                        self.change_unit_control(a, ctx.source, right_side, Zone::Support, false)?;
+                    }
+                }
+                Effect::MusterCopy { target, side } => {
+                    ctx.created = None;
+                    if let Some(id) = self.targets(target, ctx, true)?.first() {
+                        let card = self.state.cards[index(self.state, *id)?].definition.clone();
+                        self.execute(&[Effect::Create { card, side: *side, zone: Zone::Support,
+                            position: None, give_blitz: false, muster: true }], ctx, depth + 1)?;
+                    }
+                }
+                Effect::CancelCardEffect => {
+                    if let Some(battle) = self.state.battle.as_mut() {
+                        battle.stop_further_card_actions = true;
+                    }
+                }
                 Effect::TakeControl { target, temporary } => {
                     let side = self.side(RelativeSide::Friendly, ctx)?;
                     for id in self.targets(target, ctx, true)? {
@@ -5188,6 +5358,7 @@ impl<'a> Transaction<'a> {
                 }
                 Effect::CreateRandom {
                     give_blitz,
+                    muster,
                     side,
                     zone,
                     faction,
@@ -5251,7 +5422,7 @@ impl<'a> Transaction<'a> {
                             card: candidates[at as usize].clone(),
                             side: *side,
                             zone: *zone,
-                            give_blitz: *give_blitz, muster: false,
+                            give_blitz: *give_blitz, muster: *muster,
                             position: None,
                         };
                         self.execute(&[effect], ctx, depth + 1)?;
@@ -5462,13 +5633,13 @@ impl<'a> Transaction<'a> {
                 }
                 Effect::Fight { target } => {
                     for id in self.targets(target, ctx, true)? {
-                        self.fight(ctx.source, id)?;
+                        self.fight(ctx.source, id, false)?;
                     }
                 }
-                Effect::FightAs { dealer, target } => {
+                Effect::FightAs { dealer, target, allow_friendly } => {
                     let targets = self.targets(target, ctx, true)?;
                     for id in self.targets(dealer, ctx, false)? {
-                        for target in &targets { self.fight(id, *target)?; }
+                        for target in &targets { self.fight(id, *target, *allow_friendly)?; }
                     }
                 }
                 Effect::FightRandomInSequence { dealer, query } => {
@@ -5481,7 +5652,7 @@ impl<'a> Transaction<'a> {
                             }
                             let Some(opponent) = self.choose_card(&opponents)? else { break; };
                             opponents.retain(|candidate| *candidate != opponent);
-                            self.fight(id, opponent)?;
+                            self.fight(id, opponent, false)?;
                         }
                     }
                 }
@@ -6445,23 +6616,30 @@ impl<'a> Transaction<'a> {
                         }
                     }
                 }
-                Effect::SwapBoardPositions { target } => {
+                Effect::SwapBoardPositions { target, first } => {
                     let Some(other) = self.targets(target, ctx, true)?.first().copied() else { continue; };
-                    let a = index(self.state, ctx.source)?;
+                    let first_id = match first {
+                        Some(first) => match self.targets(first, ctx, false)?.first() {
+                            Some(id) => *id,
+                            None => continue,
+                        },
+                        None => ctx.source,
+                    };
+                    let a = index(self.state, first_id)?;
                     let b = index(self.state, other)?;
                     let (first, second) = (&self.state.cards[a], &self.state.cards[b]);
                     if a == b || !first.board() || !second.board() || first.side != second.side { continue; }
                     if [first, second].iter().any(|card| !card.suppressed() && self.core.defs[&card.definition]
                         .combat.as_ref().is_some_and(|rules| rules.cannot_move)) { continue; }
-                    let (first_position, second_position) = (advanced::position(self.state, ctx.source), advanced::position(self.state, other));
+                    let (first_position, second_position) = (advanced::position(self.state, first_id), advanced::position(self.state, other));
                     let (first_location, second_location) = (native_location(first), native_location(second));
                     let (first_zone, second_zone) = (first.zone, second.zone);
                     self.state.cards[a].zone = second_zone;
                     self.state.cards[b].zone = first_zone;
                     let positions = &mut self.state.battle.as_mut().ok_or("Missing battle positions")?.positions;
-                    positions.insert(ctx.source, second_position);
+                    positions.insert(first_id, second_position);
                     positions.insert(other, first_position);
-                    for (id, old, new) in [(other, second_location, first_location), (ctx.source, first_location, second_location)] {
+                    for (id, old, new) in [(other, second_location, first_location), (first_id, first_location, second_location)] {
                         for kind in [Trigger::LocationMoved, Trigger::OtherLocationMoved] {
                             self.events.push_back(Event::local(kind, id, Some(id), Some(ctx.source), 0).movement(old, new, 7));
                         }
