@@ -3505,11 +3505,8 @@ impl<'a> Transaction<'a> {
             self.events.push_back(Event::local(Trigger::Damage, dealer, Some(victim), None, amount));
             self.events.push_back(Event::local(Trigger::Damaged, victim, Some(dealer), None, amount));
             self.reactions()?;
-            if self.state.cards[index].defense <= 0 {
-                self.deaths_mapped(dealer, &BTreeMap::from([(victim, dealer)]), &[victim])?;
-            } else {
-                self.deaths(dealer)?;
-            }
+            // A forced fight is not the client's ordinary-attack destruction event.
+            self.deaths(dealer)?;
         }
         Ok(())
     }
